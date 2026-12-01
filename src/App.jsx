@@ -194,6 +194,11 @@ const TOOLS = [
   { id: "360", icon: "🔄", title: "360 Feedback", desc: "Self versus team on twenty behaviors. The gap note is computed here.", tag: "On this device" },
 ];
 
+const FORMSPREE = "https://formspree.io/f/xpqkwnlk";
+const WORKBOOK_PDF = "/ailt-in-practice-workbook.pdf";
+const WORKBOOK_READY = typeof __WORKBOOK_READY__ !== "undefined" && __WORKBOOK_READY__;
+const FRAMELAB_URL = "https://framelab-virid.vercel.app";
+
 function RenderMd({ text }) {
   return (
     <>
@@ -782,6 +787,44 @@ function toHash(page, lesson) {
   return `#/tools/${page}`;
 }
 
+function WorkbookSignup({ onPrivacy }) {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState("idle");
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const sending = status === "sending";
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!valid || sending) return;
+    setStatus("sending");
+    try {
+      const res = await fetch(FORMSPREE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ email: email.trim(), request: "AILT in Practice Workbook", _subject: "Workbook request: AILT in Practice" }),
+      });
+      setStatus(res.ok ? "sent" : "error");
+    } catch { setStatus("error"); }
+  };
+  if (status === "sent") return (
+    <div>
+      <div style={{ fontSize: 18, fontWeight: 700, color: G, fontFamily: "'Cormorant Garamond',serif", marginBottom: 6 }}>You are on the list</div>
+      <div style={{ fontSize: 13, color: T, lineHeight: 1.7 }}>{WORKBOOK_READY ? "The workbook is ready now. You can open it below." : "The workbook goes to this address when it releases."}</div>
+      {WORKBOOK_READY && <a href={WORKBOOK_PDF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 14, background: `linear-gradient(135deg,${G},#a88a28)`, color: D, padding: "12px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Open the workbook</a>}
+    </div>
+  );
+  return (
+    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email address" aria-label="Email address" style={IS} />
+      {status === "error" && <div style={{ fontSize: 12, color: "#f87171", padding: "8px 12px", background: "#f871711a", borderRadius: 6, border: "1px solid #f8717130" }}>Something went wrong. Please try again.</div>}
+      <button type="submit" disabled={!valid || sending}
+        style={{ background: valid && !sending ? `linear-gradient(135deg,${G},#a88a28)` : D3, color: valid && !sending ? D : T, border: "none", padding: "12px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: valid && !sending ? "pointer" : "not-allowed", alignSelf: "flex-start" }}>
+        {sending ? "Sending..." : WORKBOOK_READY ? "Send me the workbook" : "Get it when it releases"}
+      </button>
+      <div style={{ fontSize: 11, color: T, lineHeight: 1.6 }}>Your email goes to Matthew through Formspree and is used only to send the workbook. <button type="button" onClick={onPrivacy} style={{ background: "none", border: "none", color: G, fontSize: 11, cursor: "pointer", padding: 0, textDecoration: "underline" }}>Privacy notice</button></div>
+    </form>
+  );
+}
+
 function PrivacyPage({ onBack }) {
   const P = ({ children }) => <p style={{ fontSize: 15, color: T, lineHeight: 1.8, marginBottom: 16 }}>{children}</p>;
   const H = ({ children }) => <h3 style={{ fontSize: 18, fontWeight: 700, color: L, fontFamily: "'Cormorant Garamond',serif", margin: "24px 0 8px" }}>{children}</h3>;
@@ -790,15 +833,16 @@ function PrivacyPage({ onBack }) {
       <ToolHeader title="Privacy notice" subtitle="What this site keeps, and where" onBack={onBack} />
       <div style={{ flex: 1, overflow: "auto", padding: 24 }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          <P>This site is run by Matthew Culwell. It has no accounts, no tracking pixels, and no advertising. This notice covers the two places where your information can go.</P>
-          <H>The contact form</H>
+          <P>This site is run by Matthew Culwell. It has no accounts, no tracking pixels, and no advertising. This notice covers the places where your information can go.</P>
+          <H>The contact form and the workbook signup</H>
           <P>When you send a message, your name, email address, and message are delivered to Matthew through Formspree, a form-handling service. They are used only to reply to you. They are not sold, shared for marketing, or added to a mailing list. Formspree keeps its own copy under its terms, and you can ask for your message to be deleted by writing through the same form.</P>
+          <P>When you ask for the AILT in Practice workbook, your email address is delivered the same way and is used only to send you the workbook. It is not added to any other list.</P>
           <H>The tools and the course</H>
           <P>The six tools and the 12-week course run entirely in your browser. Assessment scores, scanner answers, 360 ratings, coaching threads, and your course journal are stored in this browser's local storage on this device. Nothing you type into them is sent to this site or to any server. Clearing your browser data removes them, which is why the course lets you download your journal at any time.</P>
           <H>Third parties</H>
           <P>The site loads fonts from Google Fonts and is hosted on Vercel, both of which receive the ordinary technical information a browser sends when it requests a page, such as your IP address. The book link goes to Amazon, which has its own privacy policy.</P>
           <H>Questions</H>
-          <P>Use the contact form. This notice was last updated in September 2026.</P>
+          <P>Use the contact form. This notice was last updated in December 2026.</P>
         </div>
       </div>
     </div>
@@ -830,7 +874,7 @@ export default function AILTSite() {
     setContactLoading(true);
     setContactError("");
     try {
-      const res = await fetch("https://formspree.io/f/xpqkwnlk", {
+      const res = await fetch(FORMSPREE, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ name: contact.name, email: contact.email, message: contact.msg }),
@@ -870,7 +914,7 @@ export default function AILTSite() {
           </div>
           <button className="ailt-burger" aria-label="Open menu" onClick={() => setMenu(m => !m)} style={{ display: "none", background: "none", border: `1px solid ${G}55`, color: L, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 600 }}>{menu ? "Close" : "Menu"}</button>
           <div className={"ailt-nav-links" + (menu ? " open" : "")} style={{ display: "flex", gap: 4, alignItems: "center" }}>
-            {["theory","evidence","book","tools","course","about","contact"].map(n => (
+            {["theory","evidence","book","tools","practice","course","about","contact"].map(n => (
               <button key={n} onClick={() => { setMenu(false); go(n); }} style={{ background: "none", border: "none", color: T, fontSize: 12, fontWeight: 600, padding: "8px 10px", cursor: "pointer", textTransform: "capitalize" }}>{n}</button>
             ))}
             <button onClick={() => { setMenu(false); setPage("program"); }} style={{ background:`linear-gradient(135deg,${G},#a88a28)`, color: D, padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "none", cursor: "pointer", marginLeft: 4 }}>Open the course</button>
@@ -994,6 +1038,33 @@ export default function AILTSite() {
                   </button>
                 </FI>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="practice" style={{ padding: "100px 40px", borderBottom: `1px solid ${G}10` }}>
+          <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+            <SectionTitle tag="New Applied Work" title="AILT in Practice" sub="Applied work that extends the book into daily practice. Unlike the six tools above, nothing here is drawn from the book text." />
+            <div className="g2" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
+              <FI><Card style={{ height: "100%" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, color: G, textTransform: "uppercase" }}>Workbook</div>
+                  <div style={{ fontSize: 10, color: T, border: `1px solid ${G}40`, padding: "3px 10px", borderRadius: 20 }}>Applied work</div>
+                </div>
+                <h3 style={{ fontSize: 22, fontWeight: 700, color: L, marginBottom: 8, fontFamily: "'Cormorant Garamond',serif" }}>AILT in Practice Workbook</h3>
+                <p style={{ fontSize: 14, color: T, lineHeight: 1.7, marginBottom: 20 }}>See It, Own It, Solve It, Share It. A working process for the floor, with steps, goals, and real cases.</p>
+                <WorkbookSignup onPrivacy={() => setPage("privacy")} />
+              </Card></FI>
+              <FI delay={0.1}><Card style={{ height: "100%" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, color: G, textTransform: "uppercase" }}>FrameLab</div>
+                  <div style={{ fontSize: 10, color: T, border: `1px solid ${G}40`, padding: "3px 10px", borderRadius: 20 }}>Companion tool</div>
+                </div>
+                <h3 style={{ fontSize: 22, fontWeight: 700, color: L, marginBottom: 8, fontFamily: "'Cormorant Garamond',serif" }}>FrameLab</h3>
+                <p style={{ fontSize: 14, color: T, lineHeight: 1.7, marginBottom: 20 }}>A situation engine that builds printable playbooks for sales, testimony, and high-control rooms.</p>
+                <a href={FRAMELAB_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", background: `linear-gradient(135deg,${G},#a88a28)`, color: D, padding: "12px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Open FrameLab</a>
+                <div style={{ fontSize: 11, color: T, lineHeight: 1.6, marginTop: 12 }}>A companion tool on its own site. It is not part of the book.</div>
+              </Card></FI>
             </div>
           </div>
         </section>
