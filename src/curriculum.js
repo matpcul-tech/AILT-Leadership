@@ -39,7 +39,7 @@ export const MODULES = [
         "minutes": 60,
         "title": "The Adaptive Organization",
         "aim": "Use Chapter 2’s account of adaptive capacity, not a slogan about being agile.",
-        "reading": "Read Chapter 2, “The Adaptive Organization,” in Leadership for the Age of Artificial Intelligence. It begins on page 21. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 2, “The Adaptive Organization,” in Leadership for the Age of Artificial Intelligence. It begins on page 18. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "The opening is a date, not a definition. Mark what the organizations that coped were able to tell, and what the others could not.",
           "Mark the distinction between a problem the existing expertise can already solve and a challenge that requires people to learn. Note which one a technology rollout is sold as, and which one it is lived as."
@@ -75,7 +75,7 @@ export const MODULES = [
         "minutes": 60,
         "title": "Inclusion When the Algorithm Is Watching",
         "aim": "See how Chapter 3 separates a diversity statement from a system that was never examined by the people it sorts.",
-        "reading": "Read Chapter 3, “Inclusion When the Algorithm Is Watching,” in Leadership for the Age of Artificial Intelligence. It begins on page 43. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 3, “Inclusion When the Algorithm Is Watching,” in Leadership for the Age of Artificial Intelligence. It begins on page 31. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "The opening is a case in which software sorted people before a human saw them. Mark the sentence that says intent was not required.",
           "Mark the difference the chapter draws between a written policy and an evaluation that includes the people the system can harm."
@@ -103,7 +103,7 @@ export const MODULES = [
         "minutes": 60,
         "title": "When the Data Has an Opinion",
         "aim": "Use Chapter 4’s opening scene. Say what the room did with the score.",
-        "reading": "Read Chapter 4, “Making Decisions When the Data Has an Opinion,” in Leadership for the Age of Artificial Intelligence. It begins on page 65. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 4, “Making Decisions When the Data Has an Opinion,” in Leadership for the Age of Artificial Intelligence. It begins on page 42. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "The opening is a room with a short clock and a ranked list. Mark who the rank buries. Do not copy the book’s description onto this screen.",
           "Mark the move the book wants instead of treating a challenge to the score as a challenge to mathematics."
@@ -139,7 +139,7 @@ export const MODULES = [
         "minutes": 60,
         "title": "Humans and Machines Share the Work",
         "aim": "Use Chapter 5’s opening. Name the two failures and what the third path requires.",
-        "reading": "Read Chapter 5, “Communication When Humans and Machines Share the Work,” in Leadership for the Age of Artificial Intelligence. It begins on page 87. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 5, “Communication When Humans and Machines Share the Work,” in Leadership for the Age of Artificial Intelligence. It begins on page 53. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "The opening puts a person between a model and what they can see. Mark the two failures the chapter names. Do not write them here.",
           "Mark what has to be true before someone can say the model and the room disagree."
@@ -166,7 +166,7 @@ export const MODULES = [
         "minutes": 150,
         "title": "Five Cases",
         "aim": "Read the cases as tests of the theory, not as success stories.",
-        "reading": "Read Chapter 6, “Case Studies of Adaptive Inclusive Leadership,” in Leadership for the Age of Artificial Intelligence, including Synergistic Solutions, Global Dynamics, InnovateTech, GreenTech Solutions, and Community Connect. It begins on page 109. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 6, “Case Studies of Adaptive Inclusive Leadership,” in Leadership for the Age of Artificial Intelligence, including Synergistic Solutions, Global Dynamics, InnovateTech, GreenTech Solutions, and Community Connect. It begins on page 64. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "Read the paragraph that says why these five organizations were chosen before you read the stories. The sectors are the point. The screen will not list them.",
           "Do not stop at the stories. Mark the patterns the chapter names after the last case. The journal has to use one of those patterns from the page."
@@ -202,7 +202,7 @@ export const MODULES = [
         "minutes": 70,
         "title": "Practical Tools",
         "aim": "Use Chapter 7 on yourself. The tool is not the point. The gap is.",
-        "reading": "Read Chapter 7, “Practical Tools and Techniques,” in Leadership for the Age of Artificial Intelligence, and begin Appendix A, the AILT assessment, which starts on page 325. Chapter 7 begins on page 133. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 7, “Practical Tools and Techniques,” in Leadership for the Age of Artificial Intelligence, and begin Appendix A, the AILT assessment, which starts on page 254. Chapter 7 begins on page 81. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "The chapter refuses a passive reading. Mark the questions it asks you to answer about your own practice, including the ones about a system. Do not answer them from memory of this screen.",
           "Appendix A is the longer instrument. Use it as a diagnosis. Mark the items you wanted to skip."
@@ -229,7 +229,7 @@ export const MODULES = [
         "minutes": 160,
         "title": "Method and Findings",
         "aim": "Read how the book builds the evidence, then what it claims each proposition can bear.",
-        "reading": "Read Chapter 8, “Systematic Evidence Review: Methodology,” beginning on page 157, and Chapter 9, “Systematic Evidence Review: Findings,” beginning on page 175. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 8, “Structured Evidence Review: Methodology,” beginning on page 105, and Chapter 9, “Structured Evidence Review: Findings,” beginning on page 120. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "Chapter 8 says what this kind of review can prove and what it cannot. Mark both. The preface already warned about what has not yet been measured together.",
           "Chapter 9 takes the predictions one at a time. Mark the one the book treats as thinnest. Do not carry a finding into a meeting until you have the page."
@@ -265,7 +265,7 @@ export const MODULES = [
         "minutes": 70,
         "title": "Discussion and Synthesis",
         "aim": "Leave Chapter 10 able to say both the pattern and the limit.",
-        "reading": "Read Chapter 10, “Systematic Evidence Review: Discussion and Synthesis,” in Leadership for the Age of Artificial Intelligence. It begins on page 199. This is the chapter the preface points to for the research agenda. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 10, “Structured Evidence Review: Discussion and Synthesis,” in Leadership for the Age of Artificial Intelligence. It begins on page 134. This is the chapter the preface points to for the research agenda. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "Mark the sentence about what the studies converge on, and the sentence about the limit. Read the limit at least as carefully as the claim.",
           "Write down what the chapter says still has to be measured, and what a leader is still responsible for before that measurement exists."
@@ -292,7 +292,7 @@ export const MODULES = [
         "minutes": 160,
         "title": "Build It, and Be the Leader",
         "aim": "Chapters 11 and 12 move from the literature to the building and the person.",
-        "reading": "Read Chapter 11, “Building It, From Theory to Organizational Practice,” beginning on page 221, and Chapter 12, “The Leader AILT Requires,” beginning on page 245. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 11, “Building It, From Theory to Organizational Practice,” beginning on page 148, and Chapter 12, “The Leader AILT Requires,” beginning on page 171. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "In Chapter 11, mark how the book tells you to judge readiness, as opposed to the values statement. Mark who has to be in the room for an audit, and where a strange output can be interpreted.",
           "In Chapter 12, mark the questions a leader must be able to ask of a model, and the line that says what this does not require you to become."
@@ -328,7 +328,7 @@ export const MODULES = [
         "minutes": 160,
         "title": "Obstacles and Other Rooms",
         "aim": "Read the failure modes before you write a plan that assumes goodwill.",
-        "reading": "Read Chapter 13, “What Will Go Wrong, And How to Navigate It,” beginning on page 267, and Chapter 14, “AILT Across Sectors and Cultures,” beginning on page 289. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 13, “What Will Go Wrong, And How to Navigate It,” beginning on page 196, and Chapter 14, “AILT Across Sectors and Cultures,” beginning on page 219. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "Chapter 13 names resistance, including kinds you will want to call something softer. Mark the one you have already heard. The screen will not list them.",
           "Chapter 14 refuses one design for every room. Read the sector closest to you, and one that is not. Mark what has to change."
@@ -355,7 +355,7 @@ export const MODULES = [
         "minutes": 90,
         "title": "The Path Forward",
         "aim": "Close on Chapter 15. The journal is the plan, tied to pages you have already read.",
-        "reading": "Read Chapter 15, “Conclusion and the Path Forward,” beginning on page 311. Then use Appendix B or Appendix C, pages 341 and 357, for any case or study you still need. Reread the preface question before you write. Copy the chapter title as printed. Do not write the journal from this screen.",
+        "reading": "Read Chapter 15, “Conclusion and the Path Forward,” beginning on page 243. Then use Appendix B or Appendix C, pages 260 and 266, for any case or study you still need. Reread the preface question before you write. Copy the chapter title as printed. Do not write the journal from this screen.",
         "teach": [
           "The book opens on an algorithm that learned to discriminate and closes on a choice about the organization you will build. The conclusion says the cost of failing both capacities shows up in performance, talent, equity, and the law.",
           "A plan that does not cite a page is a wish. Three moves, each tied to a chapter you actually read, a witness, and a date."
