@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { advise, designMeeting, scanReport, coachOpen, coachReply, gapReport, readProfile } from "./engine.js";
 import { Program } from "./program.jsx";
 import { MODULES } from "./curriculum.js";
+import { ToolArt, Glyph, Dot } from "./icons.jsx";
 
 const G = "#c8a434", D = "#07090d", D2 = "#0c1018", D3 = "#151b26", T = "#9ca3b4", L = "#e4ddd0";
 const LINKEDIN = "https://www.linkedin.com/in/matthew-culwell-784240282";
@@ -134,27 +135,27 @@ const ASSESS_ITEMS = {
 };
 
 const SCANNER_QUESTIONS = [
-  { category: "Governance and Decision-Making", icon: "🔷", color: "#2563eb", questions: [
+  { category: "Governance and Decision-Making", color: "#2563eb", questions: [
     "Who is involved in decisions about which AI tools to deploy?",
     "Are there employees from diverse backgrounds, functions, and levels on any AI governance committee?",
     "How are frontline workers informed or consulted about AI deployments that affect their roles?",
   ]},
-  { category: "Bias and Equity Monitoring", icon: "🔴", color: "#dc2626", questions: [
+  { category: "Bias and Equity Monitoring", color: "#dc2626", questions: [
     "Do you test AI systems for differential outcomes across demographic groups before deployment?",
     "Who is responsible for monitoring AI outputs for equity issues after launch?",
     "Have you documented which employee populations are most affected by each AI system?",
   ]},
-  { category: "Psychological Safety and Voice", icon: "🟣", color: "#7c3aed", questions: [
+  { category: "Psychological Safety and Voice", color: "#7c3aed", questions: [
     "Can employees raise concerns about AI tools without fear of retaliation?",
     "Have any AI concerns been raised and addressed in the past 12 months?",
     "Is there a formal channel to report problematic AI behavior?",
   ]},
-  { category: "Sensemaking and Transparency", icon: "🟢", color: "#0d9488", questions: [
+  { category: "Sensemaking and Transparency", color: "#0d9488", questions: [
     "Can employees understand why an AI system made a specific decision about them?",
     "Are AI recommendations explained in plain language to affected employees?",
     "Do managers know how to interpret and override AI recommendations?",
   ]},
-  { category: "Accountability and Audit", icon: "📋", color: G, questions: [
+  { category: "Accountability and Audit", color: G, questions: [
     "Is there a complete audit trail of AI-assisted hiring, promotion, or performance decisions?",
     "Has any AI vendor provided independent bias testing documentation?",
     "Who is legally accountable if an AI system produces discriminatory outcomes?",
@@ -162,20 +163,20 @@ const SCANNER_QUESTIONS = [
 ];
 
 const COACH_MODES = [
-  { id: "reflect", label: "Reflect", icon: "🪞", desc: "Examine your AILT behaviors through powerful questions" },
-  { id: "challenge", label: "Challenge", icon: "⚡", desc: "Respectful challenge to assumptions and blind spots" },
-  { id: "plan", label: "Plan", icon: "🗺️", desc: "Build concrete development plans tied to AILT constructs" },
-  { id: "practice", label: "Practice", icon: "🎯", desc: "Roleplay and skill rehearsal for real situations" },
-  { id: "review", label: "Review", icon: "📊", desc: "Assess progress and recalibrate goals" },
+  { id: "reflect", label: "Reflect", icon: "eye", desc: "Examine your AILT behaviors through powerful questions" },
+  { id: "challenge", label: "Challenge", icon: "bolt", desc: "Respectful challenge to assumptions and blind spots" },
+  { id: "plan", label: "Plan", icon: "route", desc: "Build concrete development plans tied to AILT constructs" },
+  { id: "practice", label: "Practice", icon: "target", desc: "Roleplay and skill rehearsal for real situations" },
+  { id: "review", label: "Review", icon: "bars", desc: "Assess progress and recalibrate goals" },
 ];
 
 const PRESETS = [
-  { label: "AI Hiring Tool", icon: "🤖", prompt: "We are deploying AI resume screening. HR wants efficiency but I am concerned about bias. Workforce is 72% white, 65% male in leadership. Vendor will not share audit. What should I do?" },
-  { label: "DEI Pushback", icon: "⚡", prompt: "Senior leaders call DEI performative. Employees of color feel significantly less included. I need to address both." },
-  { label: "Restructuring", icon: "🔄", prompt: "Eliminating 40 positions due to AI automation. Affected roles disproportionately held by women and employees over 50. CEO wants speed." },
-  { label: "Algorithm Conflict", icon: "📊", prompt: "AI performance system flagged non-native English speakers as underperforming. Manager raised it and was told the data is objective. Team is afraid to speak up." },
-  { label: "Remote vs Office", icon: "🏢", prompt: "Leadership wants 5-day return to office. Remote workers are equally productive. Parents and disabled employees will quit if forced back." },
-  { label: "Merger Culture", icon: "🤝", prompt: "Merging with a hierarchical homogeneous company. We are flat and diverse. Both sides are suspicious." },
+  { label: "AI Hiring Tool", icon: "person", prompt: "We are deploying AI resume screening. HR wants efficiency but I am concerned about bias. Workforce is 72% white, 65% male in leadership. Vendor will not share audit. What should I do?" },
+  { label: "DEI Pushback", icon: "bolt", prompt: "Senior leaders call DEI performative. Employees of color feel significantly less included. I need to address both." },
+  { label: "Restructuring", icon: "cycle", prompt: "Eliminating 40 positions due to AI automation. Affected roles disproportionately held by women and employees over 50. CEO wants speed." },
+  { label: "Algorithm Conflict", icon: "bars", prompt: "AI performance system flagged non-native English speakers as underperforming. Manager raised it and was told the data is objective. Team is afraid to speak up." },
+  { label: "Remote vs Office", icon: "building", prompt: "Leadership wants 5-day return to office. Remote workers are equally productive. Parents and disabled employees will quit if forced back." },
+  { label: "Merger Culture", icon: "merge", prompt: "Merging with a hierarchical homogeneous company. We are flat and diverse. Both sides are suspicious." },
 ];
 
 const MEETING_TYPES = [
@@ -191,13 +192,13 @@ const WORKBOOK_READY = typeof __WORKBOOK_READY__ !== "undefined" && __WORKBOOK_R
 const FRAMELAB_URL = "https://framelab-virid.vercel.app";
 
 const TOOLS = [
-  { id: "advisor", icon: "🎯", title: "Leadership Advisor", desc: "Describe a situation. The reading comes from the book’s cases and the three capacities, not from a model.", tag: "From the book" },
-  { id: "assessment", icon: "📊", title: "Self-Assessment", desc: "52 items across IAC, PS, ECF, and Psychological Safety. Scored on this device.", tag: "On this device" },
-  { id: "meeting", icon: "📋", title: "Meeting Architect", desc: "A timed agenda with a safety opener, two readings, an equity check, and a stop-rule.", tag: "From the book" },
-  { id: "scanner", icon: "🔍", title: "AI Readiness Scanner", desc: "Fifteen questions. Gaps are scored from what you write, then turned into a ninety-day list.", tag: "On this device" },
-  { id: "coach", icon: "💬", title: "Leadership Coach", desc: "Five modes of questions drawn from the book. It remembers the thread of this session only.", tag: "From the book" },
-  { id: "360", icon: "🔄", title: "360 Feedback", desc: "Self versus team on twenty behaviors. The gap note is computed here.", tag: "On this device" },
-  { id: "framelab", icon: "🗂️", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
+  { id: "advisor", does: "Get a reading on a real situation", title: "Leadership Advisor", desc: "Describe a situation. The reading comes from the book’s cases and the three capacities, not from a model.", tag: "From the book" },
+  { id: "assessment", does: "Score yourself on 52 items", title: "Self-Assessment", desc: "52 items across IAC, PS, ECF, and Psychological Safety. Scored on this device.", tag: "On this device" },
+  { id: "meeting", does: "Build a timed, inclusive agenda", title: "Meeting Architect", desc: "A timed agenda with a safety opener, two readings, an equity check, and a stop-rule.", tag: "From the book" },
+  { id: "scanner", does: "Check your AI governance for gaps", title: "AI Readiness Scanner", desc: "Fifteen questions. Gaps are scored from what you write, then turned into a ninety-day list.", tag: "On this device" },
+  { id: "coach", does: "Think it through with guided questions", title: "Leadership Coach", desc: "Five modes of questions drawn from the book. It remembers the thread of this session only.", tag: "From the book" },
+  { id: "360", does: "Compare your view with your team’s", title: "360 Feedback", desc: "Self versus team on twenty behaviors. The gap note is computed here.", tag: "On this device" },
+  { id: "framelab", does: "Build a playbook for a hard room", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
 ];
 
 function RenderMd({ text }) {
@@ -245,7 +246,7 @@ function AdvisorTool({ onBack }) {
               style={{ background: D3, border: `1px solid ${G}15`, borderRadius: 8, padding: "10px 12px", cursor: "pointer", textAlign: "left" }}
               onMouseEnter={e => e.currentTarget.style.borderColor = G + "40"}
               onMouseLeave={e => e.currentTarget.style.borderColor = G + "15"}>
-              <span style={{ fontSize: 16 }}>{p.icon}</span>
+              <Glyph name={p.icon} size={18} />
               <div style={{ fontSize: 11, fontWeight: 600, color: L, marginTop: 4 }}>{p.label}</div>
             </button>
           ))}
@@ -406,7 +407,7 @@ function ScannerTool({ onBack }) {
       <div style={{ flex: 1, overflow: "auto", padding: 32 }}>
         <div style={{ maxWidth: 580, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 28 }}>
-            <div style={{ fontSize: 48, marginBottom: 12 }}>🔍</div>
+            <div style={{ marginBottom: 14, display: "flex", justifyContent: "center" }}><ToolArt name="scanner" size={52} /></div>
             <h2 style={{ fontSize: 24, fontWeight: 700, color: L, fontFamily: "'Cormorant Garamond',serif", marginBottom: 8 }}>Is Your Organization Ready to Deploy AI Equitably?</h2>
             <p style={{ fontSize: 14, color: T, lineHeight: 1.7 }}>15 questions across 5 AILT risk categories. Takes 5 minutes. Get a full risk report with a 90-day action plan.</p>
           </div>
@@ -445,14 +446,14 @@ function ScannerTool({ onBack }) {
         <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
           {SCANNER_QUESTIONS.map((c, i) => (
             <button key={i} onClick={() => setCatIdx(i)} style={{ whiteSpace: "nowrap", fontSize: 11, padding: "5px 10px", borderRadius: 6, border: `1px solid ${i===catIdx?c.color:D3}`, background: i===catIdx?c.color+"15":"transparent", color: i===catIdx?c.color:T, cursor: "pointer" }}>
-              {c.icon} {c.category}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Dot color={c.color} size={7} />{c.category}</span>
             </button>
           ))}
         </div>
       </div>
       <div style={{ flex: 1, overflow: "auto", padding: "20px 24px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-          <span style={{ fontSize: 22 }}>{currentCat.icon}</span>
+          <Dot color={currentCat.color} size={12} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: L }}>{currentCat.category}</h3>
           <span style={{ marginLeft: "auto", fontSize: 12, color: currentCat.color, fontWeight: 600 }}>{catAnswered}/{currentCat.questions.length}</span>
         </div>
@@ -542,7 +543,7 @@ function CoachTool({ onBack }) {
       <div style={{ flex: 1, overflow: "auto", padding: 32 }}>
         <div style={{ maxWidth: 560, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 28 }}>
-            <div style={{ fontSize: 48, marginBottom: 12 }}>💬</div>
+            <div style={{ marginBottom: 14, display: "flex", justifyContent: "center" }}><ToolArt name="coach" size={52} /></div>
             <h2 style={{ fontSize: 22, fontWeight: 700, color: L, fontFamily: "'Cormorant Garamond',serif", marginBottom: 8 }}>Your AILT Leadership Coach</h2>
             <p style={{ fontSize: 14, color: T, lineHeight: 1.7 }}>Choose your mode, set your goal, and start talking.</p>
           </div>
@@ -554,7 +555,7 @@ function CoachTool({ onBack }) {
             <div style={{ fontSize: 10, fontWeight: 700, color: T, textTransform: "uppercase", marginBottom: 10 }}>Choose your coaching mode</div>
             {COACH_MODES.map(m => (
               <button key={m.id} onClick={() => setMode(m.id)} style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "14px 16px", background: mode===m.id?G+"12":D2, border: `1px solid ${mode===m.id?G:D3}`, borderRadius: 10, cursor: "pointer", textAlign: "left", width: "100%", marginBottom: 8 }}>
-                <span style={{ fontSize: 20, flexShrink: 0 }}>{m.icon}</span>
+                <span style={{ marginTop: 2, flexShrink: 0 }}><Glyph name={m.icon} size={20} color={mode===m.id?G:T} /></span>
                 <div><div style={{ fontSize: 13, fontWeight: 700, color: mode===m.id?G:L, marginBottom: 2 }}>{m.label}</div><div style={{ fontSize: 11, color: T }}>{m.desc}</div></div>
                 {mode===m.id && <span style={{ marginLeft: "auto", color: G, fontSize: 16 }}>✓</span>}
               </button>
@@ -568,10 +569,10 @@ function CoachTool({ onBack }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <ToolHeader title="Leadership Coach" subtitle={`${COACH_MODES.find(m=>m.id===mode)?.icon} ${COACH_MODES.find(m=>m.id===mode)?.label} Mode`} onBack={onBack} />
+      <ToolHeader title="Leadership Coach" subtitle={`${COACH_MODES.find(m=>m.id===mode)?.label} Mode`} onBack={onBack} />
       <div style={{ padding: "8px 16px", borderBottom: `1px solid ${D3}`, display: "flex", gap: 6, overflowX: "auto", flexShrink: 0 }}>
         {COACH_MODES.map(m => (
-          <button key={m.id} onClick={() => setMode(m.id)} style={{ whiteSpace: "nowrap", fontSize: 11, padding: "5px 10px", borderRadius: 6, border: `1px solid ${mode===m.id?G:D3}`, background: mode===m.id?G+"15":"transparent", color: mode===m.id?G:T, cursor: "pointer" }}>{m.icon} {m.label}</button>
+          <button key={m.id} onClick={() => setMode(m.id)} style={{ whiteSpace: "nowrap", fontSize: 11, padding: "5px 10px", borderRadius: 6, border: `1px solid ${mode===m.id?G:D3}`, background: mode===m.id?G+"15":"transparent", color: mode===m.id?G:T, cursor: "pointer" }}>{m.label}</button>
         ))}
         <button onClick={() => { setStarted(false); setMessages([]); setGoal(""); setInput(""); }} style={{ marginLeft: "auto", whiteSpace: "nowrap", fontSize: 11, padding: "5px 10px", borderRadius: 6, border: `1px solid ${D3}`, background: "transparent", color: T, cursor: "pointer" }}>New Session</button>
       </div>
@@ -655,7 +656,7 @@ function FeedbackTool({ onBack }) {
       <div style={{ flex: 1, overflow: "auto", padding: 32 }}>
         <div style={{ maxWidth: 520, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 28 }}>
-            <div style={{ fontSize: 48, marginBottom: 12 }}>🔄</div>
+            <div style={{ marginBottom: 14, display: "flex", justifyContent: "center" }}><ToolArt name="360" size={52} /></div>
             <h2 style={{ fontSize: 22, fontWeight: 700, color: L, fontFamily: "'Cormorant Garamond',serif", marginBottom: 8 }}>AILT 360 Feedback</h2>
             <p style={{ fontSize: 14, color: T, lineHeight: 1.7 }}>Rate yourself across 20 AILT behaviors, enter team ratings, and read the gap. Nothing is sent to a model.</p>
           </div>
@@ -1032,11 +1033,12 @@ export default function AILTSite() {
                     onMouseEnter={e=>{e.currentTarget.style.borderColor=G;e.currentTarget.style.transform="translateY(-2px)";}}
                     onMouseLeave={e=>{e.currentTarget.style.borderColor=G+"15";e.currentTarget.style.transform="none";}}>
                     <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg,${G},#a88a28)`, opacity: 0.5 }} />
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-                      <span style={{ fontSize: 28 }}>{t.icon}</span>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
+                      <ToolArt name={t.id} />
                       <span style={{ fontSize: 9, fontWeight: 700, color: G, background: G+"15", padding: "3px 8px", borderRadius: 4, letterSpacing: 0.5, textTransform: "uppercase" }}>{t.tag}</span>
                     </div>
-                    <div style={{ fontSize: 16, fontWeight: 700, color: L, marginBottom: 6 }}>{t.title}</div>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: L, marginBottom: 3 }}>{t.title}</div>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: G, letterSpacing: 0.3, marginBottom: 8 }}>{t.does}</div>
                     <div style={{ fontSize: 12, color: T, lineHeight: 1.6 }}>{t.desc}</div>
                     <div style={{ marginTop: 12, fontSize: 11, fontWeight: 600, color: G }}>{t.href ? "Open" : "Launch"} →</div>
                   </El>
