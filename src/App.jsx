@@ -185,6 +185,11 @@ const MEETING_TYPES = [
   { v: "calibration", l: "Calibration / Review" }, { v: "update", l: "Status Update" },
 ];
 
+const FORMSPREE = "https://formspree.io/f/xpqkwnlk";
+const WORKBOOK_PDF = "/ailt-in-practice-workbook.pdf";
+const WORKBOOK_READY = typeof __WORKBOOK_READY__ !== "undefined" && __WORKBOOK_READY__;
+const FRAMELAB_URL = "https://framelab-virid.vercel.app";
+
 const TOOLS = [
   { id: "advisor", icon: "🎯", title: "Leadership Advisor", desc: "Describe a situation. The reading comes from the book’s cases and the three capacities, not from a model.", tag: "From the book" },
   { id: "assessment", icon: "📊", title: "Self-Assessment", desc: "52 items across IAC, PS, ECF, and Psychological Safety. Scored on this device.", tag: "On this device" },
@@ -192,12 +197,8 @@ const TOOLS = [
   { id: "scanner", icon: "🔍", title: "AI Readiness Scanner", desc: "Fifteen questions. Gaps are scored from what you write, then turned into a ninety-day list.", tag: "On this device" },
   { id: "coach", icon: "💬", title: "Leadership Coach", desc: "Five modes of questions drawn from the book. It remembers the thread of this session only.", tag: "From the book" },
   { id: "360", icon: "🔄", title: "360 Feedback", desc: "Self versus team on twenty behaviors. The gap note is computed here.", tag: "On this device" },
+  { id: "framelab", icon: "🗂️", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
 ];
-
-const FORMSPREE = "https://formspree.io/f/xpqkwnlk";
-const WORKBOOK_PDF = "/ailt-in-practice-workbook.pdf";
-const WORKBOOK_READY = typeof __WORKBOOK_READY__ !== "undefined" && __WORKBOOK_READY__;
-const FRAMELAB_URL = "https://framelab-virid.vercel.app";
 
 function RenderMd({ text }) {
   return (
@@ -1020,11 +1021,14 @@ export default function AILTSite() {
 
         <section id="tools" style={{ background: D2, padding: "100px 40px" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-            <SectionTitle tag="Six Free Tools" title="Tools Built from the Book" sub="Six tools designed for leaders, consultants, and organizations navigating AI-driven transformation." />
+            <SectionTitle tag="Free Tools" title="Tools Built from the Book" sub="Six tools built from the book for leaders, consultants, and organizations navigating AI-driven transformation, plus one companion tool." />
             <div className="g3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
-              {TOOLS.map((t,i)=>(
+              {TOOLS.map((t,i)=>{
+                const El = t.href ? "a" : "button";
+                const linkProps = t.href ? { href: t.href, target: "_blank", rel: "noopener noreferrer" } : { onClick: () => setPage(t.id) };
+                return (
                 <FI key={i} delay={i*0.08}>
-                  <button onClick={() => setPage(t.id)} style={{ background: D3, border: `1px solid ${G}15`, borderRadius: 12, padding: 24, cursor: "pointer", textAlign: "left", width: "100%", transition: "all 0.25s", position: "relative", overflow: "hidden" }}
+                  <El {...linkProps} style={{ display: "block", background: D3, border: `1px solid ${G}15`, borderRadius: 12, padding: 24, cursor: "pointer", textAlign: "left", width: "100%", transition: "all 0.25s", position: "relative", overflow: "hidden", textDecoration: "none", fontFamily: "inherit" }}
                     onMouseEnter={e=>{e.currentTarget.style.borderColor=G;e.currentTarget.style.transform="translateY(-2px)";}}
                     onMouseLeave={e=>{e.currentTarget.style.borderColor=G+"15";e.currentTarget.style.transform="none";}}>
                     <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg,${G},#a88a28)`, opacity: 0.5 }} />
@@ -1034,10 +1038,11 @@ export default function AILTSite() {
                     </div>
                     <div style={{ fontSize: 16, fontWeight: 700, color: L, marginBottom: 6 }}>{t.title}</div>
                     <div style={{ fontSize: 12, color: T, lineHeight: 1.6 }}>{t.desc}</div>
-                    <div style={{ marginTop: 12, fontSize: 11, fontWeight: 600, color: G }}>Launch →</div>
-                  </button>
+                    <div style={{ marginTop: 12, fontSize: 11, fontWeight: 600, color: G }}>{t.href ? "Open" : "Launch"} →</div>
+                  </El>
                 </FI>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -1045,8 +1050,8 @@ export default function AILTSite() {
         <section id="practice" style={{ padding: "100px 40px", borderBottom: `1px solid ${G}10` }}>
           <div style={{ maxWidth: 1100, margin: "0 auto" }}>
             <SectionTitle tag="New Applied Work" title="AILT in Practice" sub="Applied work that extends the book into daily practice. Unlike the six tools above, nothing here is drawn from the book text." />
-            <div className="g2" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
-              <FI><Card style={{ height: "100%" }}>
+            <div style={{ maxWidth: 600, margin: "0 auto" }}>
+              <FI><Card>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
                   <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, color: G, textTransform: "uppercase" }}>Workbook</div>
                   <div style={{ fontSize: 10, color: T, border: `1px solid ${G}40`, padding: "3px 10px", borderRadius: 20 }}>Applied work</div>
@@ -1054,16 +1059,6 @@ export default function AILTSite() {
                 <h3 style={{ fontSize: 22, fontWeight: 700, color: L, marginBottom: 8, fontFamily: "'Cormorant Garamond',serif" }}>AILT in Practice Workbook</h3>
                 <p style={{ fontSize: 14, color: T, lineHeight: 1.7, marginBottom: 20 }}>See It, Own It, Solve It, Share It. A working process for the floor, with steps, goals, and real cases.</p>
                 <WorkbookSignup onPrivacy={() => setPage("privacy")} />
-              </Card></FI>
-              <FI delay={0.1}><Card style={{ height: "100%" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, color: G, textTransform: "uppercase" }}>FrameLab</div>
-                  <div style={{ fontSize: 10, color: T, border: `1px solid ${G}40`, padding: "3px 10px", borderRadius: 20 }}>Companion tool</div>
-                </div>
-                <h3 style={{ fontSize: 22, fontWeight: 700, color: L, marginBottom: 8, fontFamily: "'Cormorant Garamond',serif" }}>FrameLab</h3>
-                <p style={{ fontSize: 14, color: T, lineHeight: 1.7, marginBottom: 20 }}>A situation engine that builds printable playbooks for sales, testimony, and high-control rooms.</p>
-                <a href={FRAMELAB_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", background: `linear-gradient(135deg,${G},#a88a28)`, color: D, padding: "12px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Open FrameLab</a>
-                <div style={{ fontSize: 11, color: T, lineHeight: 1.6, marginTop: 12 }}>A companion tool on its own site. It is not part of the book.</div>
               </Card></FI>
             </div>
           </div>
