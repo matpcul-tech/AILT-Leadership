@@ -189,6 +189,8 @@ const MEETING_TYPES = [
 const FORMSPREE = "https://formspree.io/f/xpqkwnlk";
 const WORKBOOK_PDF = "/ailt-in-practice-workbook.pdf";
 const WORKBOOK_READY = typeof __WORKBOOK_READY__ !== "undefined" && __WORKBOOK_READY__;
+const COURSE_OVERVIEW_PDF = "/ailt-course-overview.pdf";
+const COURSE_WORKBOOK_PDF = "/ailt-course-participant-workbook.pdf";
 const FRAMELAB_URL = "https://framelab-virid.vercel.app";
 
 const TOOLS = [
@@ -827,6 +829,57 @@ function WorkbookSignup({ onPrivacy }) {
   );
 }
 
+function CourseRequest({ teach, onPrivacy }) {
+  const [f, setF] = useState({ name: "", email: "", org: "", note: "" });
+  const [status, setStatus] = useState("idle");
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim());
+  const valid = emailOk && (!teach || (f.name.trim() && f.org.trim()));
+  const sending = status === "sending";
+  const btn = { background: `linear-gradient(135deg,${G},#a88a28)`, color: D, padding: "12px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, textDecoration: "none", display: "inline-block" };
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!valid || sending) return;
+    setStatus("sending");
+    const body = teach
+      ? { name: f.name.trim(), email: f.email.trim(), organization: f.org.trim(), message: f.note.trim(), request: "AILT course facilitator pack", _subject: "Facilitator pack request: AILT course" }
+      : { email: f.email.trim(), request: "AILT course participant materials", _subject: "Course materials request: AILT course" };
+    try {
+      const res = await fetch(FORMSPREE, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) });
+      setStatus(res.ok ? "sent" : "error");
+    } catch { setStatus("error"); }
+  };
+  if (status === "sent") return teach ? (
+    <div>
+      <div style={{ fontSize: 18, fontWeight: 700, color: G, fontFamily: "'Cormorant Garamond',serif", marginBottom: 6 }}>Request received</div>
+      <div style={{ fontSize: 13, color: T, lineHeight: 1.7 }}>Matthew reads every request and replies by email with the facilitator pack.</div>
+    </div>
+  ) : (
+    <div>
+      <div style={{ fontSize: 18, fontWeight: 700, color: G, fontFamily: "'Cormorant Garamond',serif", marginBottom: 6 }}>Both are ready</div>
+      <div style={{ fontSize: 13, color: T, lineHeight: 1.7, marginBottom: 14 }}>Open them here. Print the workbook if you write by hand.</div>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <a href={COURSE_OVERVIEW_PDF} target="_blank" rel="noopener noreferrer" style={btn}>Course overview</a>
+        <a href={COURSE_WORKBOOK_PDF} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: "transparent", color: G, border: `1px solid ${G}40` }}>Participant workbook</a>
+      </div>
+    </div>
+  );
+  return (
+    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {teach && <input type="text" value={f.name} onChange={set("name")} placeholder="Your name" aria-label="Your name" style={IS} />}
+      <input type="email" value={f.email} onChange={set("email")} placeholder="Email address" aria-label="Email address" style={IS} />
+      {teach && <input type="text" value={f.org} onChange={set("org")} placeholder="Organization" aria-label="Organization" style={IS} />}
+      {teach && <textarea value={f.note} onChange={set("note")} placeholder="Who you would teach, and how many people (optional)" aria-label="Who you would teach" rows={3} style={{ ...IS, resize: "vertical" }} />}
+      {status === "error" && <div style={{ fontSize: 12, color: "#f87171", padding: "8px 12px", background: "#f871711a", borderRadius: 6, border: "1px solid #f8717130" }}>Something went wrong. Please try again.</div>}
+      <button type="submit" disabled={!valid || sending}
+        style={{ background: valid && !sending ? `linear-gradient(135deg,${G},#a88a28)` : D3, color: valid && !sending ? D : T, border: "none", padding: "12px 24px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: valid && !sending ? "pointer" : "not-allowed", alignSelf: "flex-start" }}>
+        {sending ? "Sending..." : teach ? "Request the facilitator pack" : "Send me the materials"}
+      </button>
+      <div style={{ fontSize: 11, color: T, lineHeight: 1.6 }}>Your details go to Matthew through Formspree and are used only for this request. <button type="button" onClick={onPrivacy} style={{ background: "none", border: "none", color: G, fontSize: 11, cursor: "pointer", padding: 0, textDecoration: "underline" }}>Privacy notice</button></div>
+    </form>
+  );
+}
+
 function PrivacyPage({ onBack }) {
   const P = ({ children }) => <p style={{ fontSize: 15, color: T, lineHeight: 1.8, marginBottom: 16 }}>{children}</p>;
   const H = ({ children }) => <h3 style={{ fontSize: 18, fontWeight: 700, color: L, fontFamily: "'Cormorant Garamond',serif", margin: "24px 0 8px" }}>{children}</h3>;
@@ -836,9 +889,10 @@ function PrivacyPage({ onBack }) {
       <div style={{ flex: 1, overflow: "auto", padding: 24 }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
           <P>This site is run by Matthew Culwell. It has no accounts, no tracking pixels, and no advertising. This notice covers the places where your information can go.</P>
-          <H>The contact form and the workbook signup</H>
+          <H>The contact form and the request forms</H>
           <P>When you send a message, your name, email address, and message are delivered to Matthew through Formspree, a form-handling service. They are used only to reply to you. They are not sold, shared for marketing, or added to a mailing list. Formspree keeps its own copy under its terms, and you can ask for your message to be deleted by writing through the same form.</P>
           <P>When you ask for the AILT in Practice workbook, your email address is delivered the same way and is used only to send you the workbook. It is not added to any other list.</P>
+          <P>When you ask for the course materials or the facilitator pack, the details you enter are delivered the same way and are used only to answer that request.</P>
           <H>The tools and the course</H>
           <P>The six tools and the 12-week course run entirely in your browser. Assessment scores, scanner answers, 360 ratings, coaching threads, and your course journal are stored in this browser's local storage on this device. Nothing you type into them is sent to this site or to any server. Clearing your browser data removes them, which is why the course lets you download your journal at any time.</P>
           <H>Third parties</H>
@@ -1089,6 +1143,26 @@ export default function AILTSite() {
               <button onClick={() => setPage("program")} style={{ background: `linear-gradient(135deg,${G},#a88a28)`, color: D, border: "none", padding: "14px 32px", borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Start the 12-week course</button>
               <button onClick={() => go("contact")} style={{ background: "transparent", color: G, border: `1px solid ${G}40`, padding: "14px 32px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>Inquire About Enrollment</button>
             </div></FI>
+            <div id="course-materials" className="g2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 56 }}>
+              <FI><Card style={{ height: "100%" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, color: G, textTransform: "uppercase" }}>For participants</div>
+                  <div style={{ fontSize: 10, color: T, border: `1px solid ${G}40`, padding: "3px 10px", borderRadius: 20 }}>Free</div>
+                </div>
+                <h3 style={{ fontSize: 22, fontWeight: 700, color: L, marginBottom: 8, fontFamily: "'Cormorant Garamond',serif" }}>Course Overview and Workbook</h3>
+                <p style={{ fontSize: 14, color: T, lineHeight: 1.7, marginBottom: 20 }}>A short overview of the twelve weeks, and a printable workbook with the reading, worksheets and a journal page for every week. You still need your own copy of the book.</p>
+                <CourseRequest onPrivacy={() => setPage("privacy")} />
+              </Card></FI>
+              <FI delay={0.08}><Card style={{ height: "100%" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, color: G, textTransform: "uppercase" }}>For facilitators</div>
+                  <div style={{ fontSize: 10, color: T, border: `1px solid ${G}40`, padding: "3px 10px", borderRadius: 20 }}>By request</div>
+                </div>
+                <h3 style={{ fontSize: 22, fontWeight: 700, color: L, marginBottom: 8, fontFamily: "'Cormorant Garamond',serif" }}>Teach This Course</h3>
+                <p style={{ fontSize: 14, color: T, lineHeight: 1.7, marginBottom: 20 }}>Six module decks with speaker notes, a facilitator guide, case cards and activities, and the rubrics. The pack holds the answers, so it is sent by request and not posted here.</p>
+                <CourseRequest teach onPrivacy={() => setPage("privacy")} />
+              </Card></FI>
+            </div>
           </div>
         </section>
 
