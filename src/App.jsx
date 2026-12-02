@@ -895,7 +895,7 @@ export default function AILTSite() {
   useEffect(() => { if (mainRef.current) mainRef.current.scrollTop = 0; }, [page]);
   const go = (id) => { if (page==="home") document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
   const back = useCallback(() => { window.location.hash = ""; }, []);
-  const W = (child) => <div style={{ height: "100vh", background: D, color: L, fontFamily: "'Outfit',sans-serif", display: "flex", flexDirection: "column" }}>{child}</div>;
+  const W = (child) => <div className="ailt-full" style={{ background: D, color: L, fontFamily: "'Outfit',sans-serif", display: "flex", flexDirection: "column" }}>{child}</div>;
 
   if (page==="advisor")    return W(<AdvisorTool onBack={back} />);
   if (page==="assessment") return W(<AssessmentTool onBack={back} />);
@@ -907,7 +907,7 @@ export default function AILTSite() {
   if (page==="privacy")    return W(<PrivacyPage onBack={back} />);
 
   return (
-    <div className="ailt-page" style={{ height: "100vh", overflow: "hidden", background: D, color: L, fontFamily: "'Outfit',sans-serif" }}>
+    <div className="ailt-page ailt-full" style={{ overflow: "hidden", background: D, color: L, fontFamily: "'Outfit',sans-serif" }}>
       <nav className={"ailt-nav" + (menu ? " menu-open" : "")} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: (scrolled||menu)?D+"ee":"transparent", backdropFilter: (scrolled||menu)?"blur(20px)":"none", borderBottom: scrolled?`1px solid ${G}15`:"none", transition: "all 0.4s", padding: "0 40px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }} onClick={() => { setMenu(false); setPage("home"); if(mainRef.current) mainRef.current.scrollTop=0; }}>
@@ -925,7 +925,7 @@ export default function AILTSite() {
         </div>
       </nav>
 
-      <main ref={mainRef} style={{ height: "100vh", overflowY: "auto", scrollBehavior: "smooth" }}>
+      <main ref={mainRef} className="ailt-full" style={{ overflowY: "auto", scrollBehavior: "smooth" }}>
         <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", padding: "80px 40px" }}>
           <div style={{ position: "absolute", top: "-20%", right: "-10%", width: 600, height: 600, background: `radial-gradient(circle,${G}08 0%,transparent 70%)`, pointerEvents: "none" }} />
           <div style={{ textAlign: "center", maxWidth: 800, position: "relative", zIndex: 1 }}>

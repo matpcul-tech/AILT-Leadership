@@ -103,7 +103,7 @@ export function Program({ onBack, initial, onLesson }) {
   const plan = useMemo(() => all.map(l => store.notes[l.id]).filter(Boolean), [store, all]);
 
   return (
-    <div style={{ height: "100vh", background: D, color: L, fontFamily: "'Outfit',sans-serif", display: "flex", flexDirection: "column" }}>
+    <div className="ailt-full" style={{ background: D, color: L, fontFamily: "'Outfit',sans-serif", display: "flex", flexDirection: "column" }}>
       <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 20px", borderBottom: `1px solid ${D3}`, flexShrink: 0 }}>
         <button onClick={onBack} style={btnGhost}>← Site</button>
         <div style={{ textAlign: "center" }}>
