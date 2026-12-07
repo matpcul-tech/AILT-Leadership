@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MODULES } from "./curriculum.js";
 
 const G = "#c8a434", D = "#07090d", D2 = "#0c1018", D3 = "#151b26", T = "#9ca3b4", L = "#e4ddd0";
@@ -18,64 +18,39 @@ function load() {
 const LECTURE_LIST = "PLS4Ar_uLDL6Q";
 const LECTURE_IDS = {};
 
-let ytReady = null;
-function loadYT() {
-  if (ytReady) return ytReady;
-  ytReady = new Promise((resolve, reject) => {
-    if (window.YT && window.YT.Player) return resolve(window.YT);
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(window.YT); };
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    tag.onerror = () => { ytReady = null; reject(new Error("blocked")); };
-    document.head.appendChild(tag);
-  });
-  return ytReady;
+function lectureSrc(week) {
+  const id = LECTURE_IDS[week];
+  if (id) return `https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+  const at = week > 1 ? `&index=${week - 1}` : "";
+  return `https://www.youtube.com/embed/videoseries?list=${LECTURE_LIST}${at}&autoplay=1&playsinline=1&rel=0`;
 }
 
 function Lecture({ week }) {
-  const [state, setState] = useState("idle");
-  const box = useRef(null);
-  const player = useRef(null);
+  const [on, setOn] = useState(false);
   const link = LECTURE_IDS[week]
     ? `https://www.youtube.com/watch?v=${LECTURE_IDS[week]}&list=${LECTURE_LIST}`
     : `https://www.youtube.com/playlist?list=${LECTURE_LIST}`;
-
-  useEffect(() => () => { try { player.current && player.current.destroy(); } catch { /* already gone */ } }, []);
-
-  function start() {
-    setState("loading");
-    loadYT().then(YT => {
-      if (!box.current) return;
-      const id = LECTURE_IDS[week];
-      player.current = new YT.Player(box.current, {
-        width: "100%", height: "100%",
-        host: "https://www.youtube-nocookie.com",
-        videoId: id || undefined,
-        playerVars: { playsinline: 1, rel: 0, autoplay: id ? 1 : 0 },
-        events: {
-          onReady: e => {
-            setState("on");
-            if (!id) e.target.loadPlaylist({ listType: "playlist", list: LECTURE_LIST, index: week - 1 });
-          },
-          onError: () => setState("failed")
-        }
-      });
-    }).catch(() => setState("failed"));
-  }
 
   return (
     <div style={{ border: `1px solid ${D3}`, background: D2, borderRadius: 12, padding: 16, marginBottom: 22 }}>
       <div style={{ fontSize: 11, letterSpacing: 2, color: G, fontWeight: 700 }}>LECTURE · WEEK {week}</div>
       <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", background: D, borderRadius: 8, overflow: "hidden", marginTop: 10 }}>
-        <div ref={box} style={{ width: "100%", height: "100%" }} />
-        {state !== "on" && (
-          <button onClick={start} disabled={state === "loading"} aria-label={`Play the week ${week} lecture`} style={{
+        {on ? (
+          <iframe
+            src={lectureSrc(week)}
+            title={`Week ${week} lecture`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+          />
+        ) : (
+          <button onClick={() => setOn(true)} aria-label={`Play the week ${week} lecture`} style={{
             position: "absolute", inset: 0, width: "100%", height: "100%", background: D, color: L, border: "none",
             display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer"
           }}>
             <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="none" stroke={G} strokeWidth="1.5" /><path d="M22 17l16 10-16 10z" fill={G} /></svg>
-            <span style={{ fontSize: 14, fontWeight: 700 }}>{state === "loading" ? "Loading the lecture" : state === "failed" ? "Could not load here. Tap to try again" : "Watch the lecture"}</span>
+            <span style={{ fontSize: 14, fontWeight: 700 }}>Watch the lecture</span>
           </button>
         )}
       </div>
