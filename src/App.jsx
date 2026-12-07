@@ -958,7 +958,7 @@ function PrivacyPage({ onBack }) {
           </div>
           {cleared && <P>Tool data cleared from this device.</P>}
           <H>Third parties</H>
-          <P>The site loads fonts from Google Fonts and is hosted on Vercel, both of which receive the ordinary technical information a browser sends when it requests a page, such as your IP address. The book link goes to Amazon, which has its own privacy policy.</P>
+          <P>The site loads fonts from Google Fonts and is hosted on Vercel, both of which receive the ordinary technical information a browser sends when it requests a page, such as your IP address. The book link goes to Amazon, which has its own privacy policy. The course lectures are hosted on YouTube. Nothing is requested from YouTube until you tap a lecture to play it. Once you do, YouTube receives the same technical information and applies its own privacy policy.</P>
           <H>Questions</H>
           <P>Use the contact form. This notice was last updated in December 2026.</P>
         </div>
