@@ -40,6 +40,7 @@ db.SCRIPTS.forEach((s) => { checkSource(s, `script ${s.id}`); checkConstructs(s.
 db.DIAGNOSTICS.forEach((d) => { checkSource(d, `diagnostic ch${d.chapter}`); ok(d.questions.length === 3, `diagnostic ch${d.chapter}: needs 3 questions`); });
 db.SECTORS.forEach((s) => checkSource(s, `sector ${s.id}`));
 db.EVIDENCE.forEach((e) => checkSource(e, `evidence ${e.id}`));
+ok(db.PRACTICE.steps.length === 4 && db.PRACTICE.steps.every((s) => s.what && !s.needsAuthor), "practice: steps not filled");
 db.PRACTICE.steps.forEach((s) => { ok(s.sourceType === "applied", `practice ${s.id}: must be applied`); ok(s.chapter === undefined, `practice ${s.id}: must not cite a chapter`); });
 
 // Instrument
@@ -74,6 +75,23 @@ ok(db.TOOLS.find((t) => t.id === "equity-audit").steps.length === 5 && !db.TOOLS
 const src = readFileSync(new URL("../src/data/ailt-db.js", import.meta.url), "utf8");
 ok(!src.includes(String.fromCharCode(8212)), "em dash found in database");
 ok(!/fetch\(/.test(src), "fetch call found in database");
+
+// Engine
+const eng = await import("../src/engine.js");
+const vals = [1,2,3,4,5,5,4,3,2,1,1,1,5,5,3,3,2,4,4,5];
+const code = eng.encodeRatings(vals);
+ok(/^AILT-[0-9A-Z]{10}$/.test(code) && eng.decodeRatings(code).join() === vals.join(), "360: code does not round trip");
+ok(eng.decodeRatings(code.slice(0, -1) + (code.endsWith("0") ? "1" : "0")) === null, "360: bad checksum accepted");
+ok(eng.needsFollowUp("zxcv qwer asdf zxcv qwer asdf") === true, "advisor: gibberish did not ask a follow-up");
+const reading = eng.advise("AI performance system flagged non-native English speakers as underperforming. Team is afraid to speak up.");
+ok(reading.includes("## Sources") && reading.includes("Psychological safety check") && reading.includes("Who carries the cost"), "advisor: required sections missing");
+for (const f of ["../src/engine.js", "../src/App.jsx", "../src/store.js", "../index.html"]) {
+  const t = readFileSync(new URL(f, import.meta.url), "utf8");
+  ok(!t.includes(String.fromCharCode(8212)), `em dash in ${f}`);
+  ok(!/stop-rule|two readings/i.test(t), `site-only term presented in ${f}`);
+}
+const engSrc = readFileSync(new URL("../src/engine.js", import.meta.url), "utf8");
+ok(!/fetch\(/.test(engSrc), "fetch call in engine");
 
 const needs = [];
 JSON.stringify(db, (k, v) => { if (k === "needsAuthor") needs.push(v); return v; });
