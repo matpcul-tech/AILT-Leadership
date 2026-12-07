@@ -285,7 +285,7 @@ export const CASES = [
       "Recruiting software automatically rejected women 55 and older and men 60 and older. More than two hundred qualified people never reached a human reviewer. The EEOC settled it in 2023 as the first AI employment discrimination case.",
     lesson:
       "The company almost certainly had a non-discrimination policy. Its technology did not share those values, because no one with the right perspective evaluated the system before it went live.",
-    kw: { age: 3, older: 3, eeoc: 3, "age discrimination": 4, seniors: 2, "over 50": 3, "over 55": 3, "over 60": 3, applicants: 1 },
+    kw: { age: 2, older: 2, eeoc: 3, "age discrimination": 4, rejected: 2, rejects: 2, "over 55": 3, "over 60": 3, applicants: 1 },
     ...book(3, { also: [1, "C"] }),
   },
   {
@@ -479,7 +479,7 @@ export const CASES = [
     summary:
       "Before a retail company deployed an AI scheduling tool, store managers from high-turnover locations pointed out that the model read last-minute call-outs as unreliability. In their stores those call-outs followed bus schedules and school pickup times. The technical team had not seen that in the aggregate data.",
     lesson: "The fix took one meeting. The alternative was finding out after schedules had changed for hundreds of employees.",
-    kw: { schedule: 4, schedules: 4, scheduling: 4, "call-outs": 4, callouts: 4, "call outs": 4, attendance: 3, reliability: 3, retail: 3, store: 2, stores: 2, "store managers": 3, hourly: 2, shift: 2, shifts: 2 },
+    kw: { schedule: 4, schedules: 4, scheduling: 4, "call-outs": 4, callouts: 4, "call outs": 4, attendance: 3, reliability: 3, retail: 3, store: 2, stores: 2, "store managers": 3, hourly: 2 },
     ...book(7),
   },
   {
@@ -742,21 +742,21 @@ export const MOVES = {
 /* ------------------------------------------------------------------ */
 
 export const SCRIPTS = [
-  { id: "unsettling", constructs: ["SAFETY", "PS"], use: "Announcing a change that will alter people's roles.", quote: "I understand this is unsettling, and here is what we know, what we do not yet know, and how we are going to figure it out together.", ...book(5) },
-  { id: "comfort-question", constructs: ["SAFETY"], use: "One-on-one, with three people from different backgrounds.", quote: "What is one thing about how we work that you think needs to change, but that you have not felt comfortable raising?", ...book(3) },
-  { id: "no-algorithm", constructs: ["PS"], use: "When a score is about to decide.", quote: "What would we do differently if we did not have the algorithm's recommendation?", ...book(4) },
-  { id: "missing-perspective", constructs: ["PS", "IAC"], use: "In a pre-mortem.", quote: "Whose perspective might we be missing that could have predicted this failure?", ...book(4) },
-  { id: "unclear-decisions", constructs: ["PS"], use: "Opening an integration or change workshop.", quote: "Which decisions feel most unclear right now?", ...book(6) },
-  { id: "whose-work", constructs: ["IAC", "ECF"], use: "Before adopting a new process.", quote: "Whose daily work will change the most if we adopt this?", ...book(6) },
-  { id: "not-in-room", constructs: ["IAC"], use: "Any planning meeting.", quote: "What information are we missing because certain people are not yet in the room?", ...book(6) },
-  { id: "local-knowledge", constructs: ["PS", "IAC"], use: "With frontline staff before a system goes live.", quote: "What local knowledge is missing?", ...book(7) },
-  { id: "get-it-wrong", constructs: ["PS", "IAC"], use: "In the pre-deployment sensemaking session, to the people who do the work.", quote: "Where would this system get it wrong in your work?", ...book(7) },
-  { id: "trained-on", constructs: ["IAC"], use: "To a vendor or technical team.", quote: "What data was this system trained on?", ...book(2) },
-  { id: "varies-by-group", constructs: ["ECF"], use: "To a vendor or technical team.", quote: "How does this algorithm's output vary across demographic groups?", ...book(2) },
-  { id: "different-outcomes", constructs: ["ECF"], use: "Quarterly review.", quote: "Which groups are seeing different outcomes from the AI systems we deployed this quarter?", ...book(1) },
-  { id: "unaddressed-concern", constructs: ["SAFETY"], use: "Quarterly review.", quote: "Who has raised a concern that has not yet been addressed?", ...book(1) },
-  { id: "process-change", constructs: ["SAFETY", "ECF"], use: "Quarterly review.", quote: "What one process change would make it easier for those concerns to reach the people who can act on them?", ...book(1) },
-  { id: "visible-project", constructs: ["ECF"], use: "Talent review.", quote: "Which high-potential employees have not yet led a project that is visible to senior leaders, and what is the next opportunity that could change that?", ...book("B") },
+  { id: "unsettling", constructs: ["SAFETY", "PS"], use: "You are announcing a change that will alter people's roles.", quote: "I understand this is unsettling, and here is what we know, what we do not yet know, and how we are going to figure it out together.", ...book(5) },
+  { id: "comfort-question", constructs: ["SAFETY"], use: "A one-on-one with someone whose background differs from yours.", quote: "What is one thing about how we work that you think needs to change, but that you have not felt comfortable raising?", ...book(3) },
+  { id: "no-algorithm", constructs: ["PS"], use: "A score or ranking is about to decide the matter.", quote: "What would we do differently if we did not have the algorithm's recommendation?", ...book(4) },
+  { id: "missing-perspective", constructs: ["PS", "IAC"], use: "A pre-mortem, after the team has imagined the failure.", quote: "Whose perspective might we be missing that could have predicted this failure?", ...book(4) },
+  { id: "unclear-decisions", constructs: ["PS"], use: "You are opening an integration or change workshop.", quote: "Which decisions feel most unclear right now?", ...book(6) },
+  { id: "whose-work", constructs: ["IAC", "ECF"], use: "The room is about to adopt a new process.", quote: "Whose daily work will change the most if we adopt this?", ...book(6) },
+  { id: "not-in-room", constructs: ["IAC"], use: "A planning meeting where the people affected are not present.", quote: "What information are we missing because certain people are not yet in the room?", ...book(6) },
+  { id: "local-knowledge", constructs: ["PS", "IAC"], use: "You are with frontline staff before a system goes live.", quote: "What local knowledge is missing?", ...book(7) },
+  { id: "get-it-wrong", constructs: ["PS", "IAC"], use: "The pre-deployment session, with the people who do the work.", quote: "Where would this system get it wrong in your work?", ...book(7) },
+  { id: "trained-on", constructs: ["IAC"], use: "A vendor or technical team is presenting a new system.", quote: "What data was this system trained on?", ...book(2) },
+  { id: "varies-by-group", constructs: ["ECF"], use: "A vendor tells you the system is accurate overall.", quote: "How does this algorithm's output vary across demographic groups?", ...book(2) },
+  { id: "different-outcomes", constructs: ["ECF"], use: "The quarterly review, with the results by group on the table.", quote: "Which groups are seeing different outcomes from the AI systems we deployed this quarter?", ...book(1) },
+  { id: "unaddressed-concern", constructs: ["SAFETY"], use: "The quarterly review, checking what was raised and then dropped.", quote: "Who has raised a concern that has not yet been addressed?", ...book(1) },
+  { id: "process-change", constructs: ["SAFETY", "ECF"], use: "The quarterly review, deciding what to change next.", quote: "What one process change would make it easier for those concerns to reach the people who can act on them?", ...book(1) },
+  { id: "visible-project", constructs: ["ECF"], use: "A talent review where the same names keep coming up.", quote: "Which high-potential employees have not yet led a project that is visible to senior leaders, and what is the next opportunity that could change that?", ...book("B") },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1019,19 +1019,21 @@ export const HONESTY_LINES = [
 
 /* ------------------------------------------------------------------ */
 /* AILT IN PRACTICE. Applied work. Not in the book.                    */
-/* Fill from public/ailt-in-practice-workbook.pdf. Never cite chapters. */
+/* Taken from the AILT in Practice workbook. Never cite chapters. */
 /* ------------------------------------------------------------------ */
 
 export const PRACTICE = {
   label: "AILT in Practice",
   sourceType: "applied",
   notice: "New applied work that extends the book into daily practice. It is not drawn from the book text.",
+  source: "AILT in Practice workbook",
   steps: [
-    { id: "see", name: "See It", constructs: ["PS"], sourceType: "applied", needsAuthor: "Pull the goal, steps, and example from the workbook PDF." },
-    { id: "own", name: "Own It", constructs: ["SAFETY"], sourceType: "applied", needsAuthor: "Pull the goal, steps, and example from the workbook PDF." },
-    { id: "solve", name: "Solve It", constructs: ["IAC"], sourceType: "applied", needsAuthor: "Pull the goal, steps, and example from the workbook PDF." },
-    { id: "share", name: "Share It", constructs: ["PS", "ECF"], sourceType: "applied", needsAuthor: "Pull the goal, steps, and example from the workbook PDF." },
+    { id: "see", n: 1, name: "See it", who: "Anyone", constructs: ["SAFETY"], sourceType: "applied", what: "Anyone catches the problem where it happens: the hazard, the incomplete handoff, the unclear instruction, or the tool output that does not match local conditions.", breaks: "A cost for noticing. If raising a problem has ever cost the person who saw it, the noticing still happens. It just stays silent." },
+    { id: "own", n: 2, name: "Own it", who: "The person who saw it", constructs: ["IAC"], sourceType: "applied", what: "The person who saw it makes the situation safe or workable now.", breaks: null },
+    { id: "solve", n: 3, name: "Solve it", who: "The same person, with help at hand", constructs: ["IAC"], sourceType: "applied", what: "The instance in front of them gets fixed.", breaks: null },
+    { id: "share", n: 4, name: "Share it", who: "The person who fixed it", constructs: ["PS"], sourceType: "applied", what: "Log three facts so other teams can learn: what I found, what I did, and what I think caused it. The entry names conditions and causes. It never names a person.", breaks: "Names. An entry that names a person is read as blame, and blame closes the channel." },
   ],
+  loop: "When the same entry keeps coming back, the pattern loop starts: Ask, Propose, Pilot, Announce, Confirm. The field authors the fix. Authority resources it, announces it, and credits the authors.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -1042,7 +1044,6 @@ export const SITE_TERMS = [
   { term: "stop-rule", sourceType: "site", bookEquivalent: "Monitoring triggers written down before launch, and authority to pause or modify a deployment (Chapters 4 and 7)." },
   { term: "two readings", sourceType: "site", bookEquivalent: "Participatory Sensemaking: compare the team's own assessment with the algorithm's (Chapter 4)." },
   { term: "witness", sourceType: "site", bookEquivalent: "Record who is in the room when the signal is discussed and what change follows (Chapter 7)." },
-  { term: "the same rule is not the same experience (remote and office case)", sourceType: "site", bookEquivalent: null, needsAuthor: "This case is in engine.js with a Chapter 14 citation. It is not in the manuscript. Relabel it as site content or cut it." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1086,10 +1087,10 @@ export function matchCases(text, limit = 2, threshold = 3) {
 }
 
 const CONSTRUCT_KW = {
-  SAFETY: { afraid: 3, fear: 3, scared: 3, retaliation: 4, retaliate: 4, punished: 3, punish: 3, silence: 3, silent: 3, quiet: 2, "speak up": 4, "speaking up": 4, trust: 2, voice: 2, blame: 3, blamed: 3, "written up": 3, "nobody says": 3 },
-  ECF: { layoff: 4, layoffs: 4, cut: 2, cuts: 2, eliminated: 3, eliminating: 3, burden: 3, unfair: 3, equity: 3, gap: 2, gaps: 2, disproportionate: 4, disproportionately: 4, access: 2, pay: 2, cost: 2, automation: 2, restructuring: 2 },
-  PS: { interpret: 3, "black box": 4, explain: 2, unclear: 3, ambiguous: 3, confusing: 3, score: 2, ranking: 2, recommendation: 2, data: 1, objective: 3, "the numbers": 3, disagree: 2, "nobody knows": 3, handoff: 3, "next shift": 3, "other shift": 3 },
-  IAC: { deploy: 2, deploying: 2, rollout: 2, design: 2, governance: 3, committee: 2, decision: 1, stakeholders: 3, "not consulted": 4, "left out": 4, "no input": 4, "top-down": 3, vendor: 2, frontline: 2, "decided without": 4 },
+  SAFETY: { afraid: 3, fear: 3, scared: 3, retaliation: 4, retaliate: 4, punished: 3, punish: 3, silence: 3, silent: 3, quiet: 2, "speak up": 4, "speaking up": 4, trust: 2, voice: 2, blame: 3, blamed: 3, "written up": 3, "nobody says": 3, "psychological safety": 4, safety: 3, safe: 2 },
+  ECF: { layoff: 4, layoffs: 4, cut: 2, cuts: 2, eliminated: 3, eliminating: 3, burden: 3, unfair: 3, equity: 3, gap: 2, gaps: 2, disproportionate: 4, disproportionately: 4, access: 2, pay: 2, cost: 2, automation: 2, restructuring: 2, equitable: 3, fair: 2, fairness: 2, disabled: 2, parents: 2, caregivers: 2, forced: 2, mandate: 2 },
+  PS: { interpret: 3, "black box": 4, explain: 2, unclear: 3, ambiguous: 3, confusing: 3, score: 2, ranking: 2, recommendation: 2, data: 1, objective: 3, "the numbers": 3, disagree: 2, "nobody knows": 3, handoff: 3, "next shift": 3, "other shift": 3, sensemaking: 4, "nobody tells": 3 },
+  IAC: { deploy: 2, deploying: 2, rollout: 2, design: 2, governance: 3, committee: 2, decision: 1, stakeholders: 3, "not consulted": 4, "left out": 4, "no input": 4, "top-down": 3, vendor: 2, frontline: 2, "decided without": 4, inclusion: 2, inclusive: 2, perspectives: 2 },
 };
 
 /** Lead construct from the text. Returns null when the signal is too weak. */
@@ -1122,8 +1123,8 @@ export function pick(list, n, seed = 0) {
   if (!list.length) return [];
   const start = Math.abs(seed) % list.length;
   const out = [];
-  for (let i = 0; i < Math.min(n, list.length); i++) out.push(list[(start + i * 5) % list.length]);
-  return [...new Set(out)];
+  for (let i = 0; i < Math.min(n, list.length); i++) out.push(list[(start + i) % list.length]);
+  return out;
 }
 
 export function cite(entry) {

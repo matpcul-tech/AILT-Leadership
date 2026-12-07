@@ -1,446 +1,488 @@
-/** Book-grounded tools. No model. Rules come from Adaptive Inclusive Leadership Theory. */
+/**
+ * Book-grounded tools. No model. Every line comes from src/data/ailt-db.js,
+ * which is built from Adaptive Inclusive Leadership Theory and carries a source
+ * for each entry. AILT in Practice content is labeled as applied work.
+ */
+import {
+  CONSTRUCTS, PREDICTIONS, ADAPTIVE_INEQUITY, CASES, PATTERNS, TOOLS, MOVES, SCRIPTS,
+  DIAGNOSTICS, SECTORS, INSTRUMENT, HONESTY_LINES, PRACTICE, FOLLOW_UPS,
+  matchCases, leadConstruct, pick, cite, scoreInstrument,
+} from "./data/ailt-db.js";
 
-const CASES = [
-  {
-    keys: ["resume", "résumé", "hiring", "recruit", "screen", "vendor", "audit", "applicant"],
-    title: "Amazon’s résumé screener",
-    chapter: "Chapter 1, When the Algorithm Decides",
-    read: "The system learned a decade of mostly male résumés and penalized the word “women’s.” Engineers could not reliably patch it. Amazon scrapped the tool. The chapter’s claim is that the story is not about Amazon. Adaptation without the people the system sorts will scale the old pattern.",
-    lead: "IAC",
-  },
-  {
-    keys: ["55", "60", "older", "age", "itutor", "eeoc"],
-    title: "The age-screening settlement",
-    chapter: "Chapter 3, Inclusion When the Algorithm Is Watching",
-    read: "Recruiting software rejected women 55 and older and men 60 and older. More than two hundred qualified people never reached a human. A non-discrimination policy does not govern a model.",
-    lead: "IAC",
-  },
-  {
-    keys: ["ranked", "ranking", "candidate", "confidence", "score", "black"],
-    title: "Candidate Seven",
-    chapter: "Chapter 4, Making Decisions When the Data Has an Opinion",
-    read: "Ten candidates, fifteen minutes, an AI rank. Candidate Seven, a Black woman with a non-traditional path, is ninth. In most rooms the ranking stands because questioning the score feels like questioning math. The rank is an opinion. The room still has to interpret it.",
-    lead: "PS",
-  },
-  {
-    keys: ["nurse", "alert", "clinical", "patient", "hospital", "triage"],
-    title: "Room 412",
-    chapter: "Chapter 5, Communication When Humans and Machines Share the Work",
-    read: "The alert says cardiac arrest is likely. The patient is awake and complaining about the food. Blind trust is automation bias. Dismissal is algorithmic aversion. The third path exists only if the person can say the model and the room disagree without punishment.",
-    lead: "Safety",
-  },
-  {
-    keys: ["layoff", "eliminat", "restructur", "automat", "displace", "middle management", "roles"],
-    title: "Who pays for the change",
-    chapter: "Chapter 1 and Chapter 13",
-    read: "Equity-Centered Flexibility asks who carries the cost when a tool removes roles. The book is explicit that automation has not fallen evenly. Speed that does not name the burden is not flexibility. It is a dump.",
-    lead: "ECF",
-  },
-  {
-    keys: ["afraid", "speak", "retaliat", "punish", "silence", "objective", "flagged"],
-    title: "Psychological safety is the floor",
-    chapter: "Chapter 1 and Chapter 5",
-    read: "Safety is not comfort. It is whether someone can say the model is wrong about their team and still be in the room next week. Without that, the other three capacities are theater. Frazier’s meta-analysis is the evidence the book stands on: teams learn when interpersonal risk is survivable.",
-    lead: "Safety",
-  },
-  {
-    keys: ["merger", "merg", "acqui", "culture clash", "two compan", "technova", "homogeneous"],
-    title: "Synergistic Solutions",
-    chapter: "Chapter 6, Case Studies, and Appendix B",
-    read: "A more homogeneous technology firm merged with TechNova, the more diverse company. Early months were rumors, anxiety, and distrust. What changed the plan was not a culture slide. Cross-functional teams from both firms owned real integration work. Town halls were two-way. An equity impact analysis showed the consolidation would land on TechNova’s more diverse workforce, and the plan was revised. The analysis cost about two weeks. First-year turnover was 8 percent against an industry range of 15 to 20.",
-    lead: "IAC",
-  },
-  {
-    keys: ["turnover", "pharma", "global dynamics", "retention", "promotion rate", "underrepresented", "ergs"],
-    title: "Global Dynamics",
-    chapter: "Chapter 6 and Appendix B",
-    read: "A pharmaceutical company of more than 15,000 people was losing underrepresented employees at 25 percent a year, against 12 percent overall. Exit interviews named culturally incompetent leadership, blocked advancement, and diversity work that stayed on the poster. The fix was structural: manager training with follow-up, 360 feedback, ERGs with a line to senior leaders, and a promotion audit. Turnover among those employees fell from 25 percent to 16. An ERG that cannot change a promotion rule is not the case.",
-    lead: "ECF",
-  },
-  {
-    keys: ["innovatetech", "favoritism", "engineering team", "two teams", "male engineering", "power imbalance"],
-    title: "InnovateTech",
-    chapter: "Chapter 6 and Appendix B",
-    read: "An AI restructuring plan set an established, mostly male engineering team against a newer, more diverse team. The fault line was whose work the model would automate. Workshops mapped the conflict: communication, whose expertise counted, and who decided the deployment. The plan was rewritten with both teams so the benefits and the losses were not dumped on one side. The lasting rule was inclusive deliberation before a major technology deployment, not a one-time workshop.",
-    lead: "Safety",
-  },
-  {
-    keys: ["greentech", "silo", "junior", "idea platform", "innovation stagn", "senior engineer"],
-    title: "GreenTech Solutions",
-    chapter: "Chapter 6 and Appendix B",
-    read: "A sustainability firm of about 300 people said it wanted new ideas and then let senior engineers own the pipeline. Junior staff, women, and anyone outside engineering were overlooked. The structural move was an idea platform anyone could use, cross-functional teams, and innovation metrics tracked by who was actually heard. The commercially successful ideas came from people the hierarchy had treated as adjacent.",
-    lead: "IAC",
-  },
-  {
-    keys: ["community connect", "neighborhood", "listening session", "advisory board", "residents", "nonprofit", "non-profit"],
-    title: "Community Connect",
-    chapter: "Chapter 6 and Appendix B",
-    read: "A nonprofit of about 50 staff designed programs from its own assumptions. An after-school program missed parents’ schedules. A garden plan met resistance over who would maintain it. The turn was a participatory needs assessment, listening sessions, and a community advisory board of residents, not another announcement. Participation rose when the neighborhood could change the program, not merely attend it.",
-    lead: "PS",
-  },
-  {
-    keys: ["remote", "office", "return to", "parent", "disab", "caregiv"],
-    title: "The same rule is not the same experience",
-    chapter: "Chapter 14, AILT Across Sectors and Cultures",
-    read: "A policy can look neutral and still land on one group. Equity-Centered Flexibility starts by naming three groups and the specific burden, before the rule is locked.",
-    lead: "ECF",
-  },
-  {
-    keys: ["dei", "performative", "inclusion", "diversity push"],
-    title: "A statement is not a system",
-    chapter: "Chapter 3",
-    read: "Leaders can believe they value diversity while the technology does not, because the people with the right view of the harm were never in the evaluation. Pushback and exclusion are often the same system seen from two chairs.",
-    lead: "Safety",
-  },
-];
+export { FOLLOW_UPS, INSTRUMENT, scoreInstrument, CONSTRUCTS };
 
-const CONSTRUCTS = {
-  IAC: {
-    name: "Inclusive Adaptive Capacity",
-    line: "The people most affected by the system help design it, test it, and stop it. A diverse roster is not this. Attendance is not this. A perspective has to change the specification.",
-  },
-  PS: {
-    name: "Participatory Sensemaking",
-    line: "An algorithmic score is an ambiguous object. Hold more than one reading long enough to test it. Do not collapse to the official story because a single story feels like control.",
-  },
-  ECF: {
-    name: "Equity-Centered Flexibility",
-    line: "When the burden is uneven, change the plan. Do not explain the average. Name who pays, in time, risk, status, or income, and do not ship until they can use it, appeal it, or refuse it.",
-  },
-  Safety: {
-    name: "Psychological safety",
-    line: "This is the floor under the other three. If speaking up costs the job or the status, the information you most need will stay unspoken. That includes “the model is wrong about my team.”",
-  },
-};
-
-const MOVES = {
-  IAC: [
-    "Name the people the system sorts, and put two of them in the review before anyone signs.",
-    "Write the stop-rule: the decision does not proceed if that role is absent.",
-    "Close the loop in writing. Say what changed because they were there. If nothing changed, say that too.",
-  ],
-  PS: [
-    "Put one real case on the table, not the vendor’s average accuracy.",
-    "Ask for two readings: what the score thinks it knows, and what the people closest to the work see.",
-    "Decide which reading you will test. Do not vote and move on.",
-  ],
-  ECF: [
-    "Name three groups and the specific burden for each before the plan is locked.",
-    "Write the sentence you will not ship without: who can appeal or refuse without penalty.",
-    "Pick the metric you will watch after launch, and who can stop it. That person is not only the sponsor.",
-  ],
-  Safety: [
-    "Say, out loud, what is safe to challenge in this decision, including the model.",
-    "Name the last time someone went quiet, and the behavior of yours that taught them to.",
-    "Protect the next person who brings an inconvenient result. Tell the room you will.",
-  ],
+const ORDER = ["IAC", "PS", "ECF", "SAFETY"];
+const tool = (id) => TOOLS.find((t) => t.id === id);
+const short = (e) => {
+  const c = cite(e);
+  return c ? c.replace(/^(Chapter \d+), .*/, "$1").replace(/^Appendix ([A-C]):.*/, "Appendix $1") : "";
 };
 
 function clip(text, n) {
-  const t = text.replace(/\s+/g, " ").trim();
+  const t = (text || "").replace(/\s+/g, " ").trim();
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 }
 
-function hits(text, keys) {
-  const t = text.toLowerCase();
-  return keys.reduce((n, k) => n + (t.includes(k) ? 1 : 0), 0);
+function steps(t) {
+  return t.steps.map((s) => `${s.n}. ${s.title ? `${s.title}. ` : ""}${s.text}`).join("\n");
 }
 
-function pickCase(text) {
-  let best = null;
-  let bestN = 0;
-  for (const c of CASES) {
-    const n = hits(text, c.keys);
-    if (n > bestN) {
-      best = c;
-      bestN = n;
-    }
+function sources(list) {
+  const seen = new Set();
+  const out = [];
+  for (const e of list) {
+    if (!e) continue;
+    const c = cite(e);
+    if (c && !seen.has(c)) { seen.add(c); out.push(`- ${c}`); }
   }
-  return bestN ? best : null;
+  return out.join("\n");
 }
 
-function pickLead(text, fallback) {
-  const scores = {
-    Safety: hits(text, ["afraid", "speak", "silence", "retaliat", "trust", "punish", "voice", "quiet"]),
-    ECF: hits(text, ["layoff", "burden", "equity", "restructur", "access", "disparate", "eliminat"]),
-    PS: hits(text, ["interpret", "black box", "explain", "recommend", "score", "unclear", "ambigu"]),
-    IAC: hits(text, ["hire", "design", "deploy", "governance", "committee", "affected", "stakeholder", "diverse", "resume", "screen"]),
-  };
-  let lead = fallback || "IAC";
-  let n = -1;
-  for (const k of ["Safety", "ECF", "PS", "IAC"]) {
-    if (scores[k] > n) {
-      lead = k;
-      n = scores[k];
-    }
-  }
-  if (n <= 0) return fallback || "IAC";
-  return lead;
-}
+const COMPOSITE = HONESTY_LINES[0].text;
+const ILLUSTRATION = "This case is an illustration from the book, not a report on a real organization. Its outcomes are described, not measured.";
+const honesty = (k) => (k.chapter === 6 ? COMPOSITE : ILLUSTRATION);
 
-export function advise(raw) {
+/** True when the text gives no case and no construct to start from. */
+export function needsFollowUp(raw) {
   const text = (raw || "").trim();
+  if (text.length < 20) return false;
+  return matchCases(text).length === 0 && leadConstruct(text) === null;
+}
+
+const PREDICTION_FOR = { IAC: [4, 3], PS: [2, 3], ECF: [4, 5], SAFETY: [1, 5] };
+
+export function advise(raw, opts = {}) {
+  const text = (raw || "").trim();
+  const seed = opts.seed || 0;
   if (text.length < 20) {
     return "Describe the situation in a few sentences: what the system or the change is doing, who wants speed, and who is affected. The reading is only as specific as that.";
   }
-  const found = pickCase(text);
-  const lead = pickLead(text, found?.lead);
+  const hits = matchCases(text, 2);
+  const found = hits.filter((h, i) => i === 0 || (h.score >= 4 && h.score >= hits[0].score * 0.6));
+  const lead = opts.lead || leadConstruct(text, found[0]?.case.lead || null) || "IAC";
   const c = CONSTRUCTS[lead];
-  const book = found
-    ? `## The page this resembles\n${found.title}, ${found.chapter}.\n\n${found.read}`
-    : `## The page this resembles\nNo single case in the book is a perfect match. Use Chapter 1’s test anyway: if you removed the people most affected and the plan still looks the same, you do not have an adaptive response. You have a deployment.`;
-  const others = Object.keys(CONSTRUCTS).filter((k) => k !== lead);
-  return [
-    `## What you described`,
-    clip(text, 320),
-    book,
-    `## Where the book would start`,
-    `**${c.name}.** ${c.line}`,
-    `The other capacities still matter. ${others.map((k) => CONSTRUCTS[k].name).join(", ")} fail if this one is theater.`,
-    `## Fourth prediction, applied`,
-    `Inclusion deficits constrain adaptation more severely than the reverse. A fast rollout that no one affected can contradict will do more harm than a slower inclusion practice. That is the claim to test against this situation, not a reason to wait forever.`,
-    `## What the five cases agree on`,
-    `Chapter 6’s first pattern: the claim that inclusion will slow the decision is a false tradeoff. The inclusive step took more time up front and avoided the larger cost, failed integration, exits, backlash, or a hearing. The turning point in every case was someone safe enough to say what leadership had not planned to hear. Goodwill did not hold it. A structure did: a mixed team with a real mandate, an ERG that can change a rule, an idea platform, or a community board.`,
-    `## Do this before the next meeting`,
-    ...MOVES[lead].map((m, i) => `${i + 1}. ${m}`),
-    `## Do not`,
-    `- Do not treat the vendor’s contract as governance.`,
-    `- Do not call the average outcome fair while one group absorbs the harm.`,
-    `- Do not ask for “any concerns?” if the last person who answered paid for it.`,
-  ].join("\n\n");
+  const used = [c];
+
+  const out = [`## What you described`, clip(text, 320)];
+
+  out.push(`## The page this resembles`);
+  if (found.length) {
+    found.forEach(({ case: k }) => {
+      used.push(k);
+      out.push(`**${k.title}.** ${cite(k)}.`);
+      out.push(k.summary);
+      if (k === found[0].case && k.detail) k.detail.slice(0, 3).forEach((d) => out.push(`- ${d}`));
+      out.push(k.lesson);
+    });
+    const comp = found.find((f) => f.case.composite);
+    if (comp) out.push(`> ${honesty(comp.case)}`);
+  } else {
+    out.push(`No case in the book is a close match, so this reading starts from the capacity itself.`);
+  }
+
+  out.push(`## Where the book would start`);
+  out.push(`**${c.name}.** ${c.definition}`);
+  out.push(`It is not this: ${pick(c.isNot, 1, seed)[0]}`);
+
+  out.push(`## Ask these first`);
+  pick(c.leaderQuestions, 2, seed).forEach((q, i) => out.push(`${i + 1}. ${q}`));
+
+  const S = CONSTRUCTS.SAFETY;
+  out.push(`## Psychological safety check`);
+  out.push(lead === "SAFETY" ? `A failure sign from the book: ${pick(S.failureSigns, 1, seed)[0]}` : pick(S.leaderQuestions, 1, seed)[0]);
+  used.push(S);
+
+  const E = CONSTRUCTS.ECF;
+  out.push(`## Who carries the cost`);
+  out.push(lead === "ECF" ? `${ADAPTIVE_INEQUITY.claim}` : `${pick(E.leaderQuestions, 1, seed)[0]} Name the group before the plan is locked.`);
+  used.push(lead === "ECF" ? ADAPTIVE_INEQUITY : E);
+
+  const pn = PREDICTION_FOR[lead][seed % 2];
+  const p = PREDICTIONS.find((x) => x.n === pn);
+  used.push(p);
+  out.push(`## Prediction ${p.n}, applied`);
+  out.push(`**${p.name}.** ${p.claim}`);
+  out.push(p.apply);
+
+  out.push(`## Do this before the next meeting`);
+  const moves = pick(MOVES[lead], 3, seed);
+  moves.forEach((m, i) => { used.push(m); out.push(`${i + 1}. ${m.text} (${short(m)})`); });
+  if (lead !== "IAC") {
+    const inside = pick(MOVES.IAC, 1, seed)[0];
+    used.push(inside);
+    out.push(`${moves.length + 1}. Put the people who do the work inside the decision: ${inside.text} (${short(inside)})`);
+  }
+  const withTool = moves.find((m) => m.tool);
+  if (withTool) {
+    const t = tool(withTool.tool);
+    used.push(t);
+    out.push(`### ${t.name}`);
+    out.push(steps(t));
+  }
+
+  const soFar = out.join(" ").toLowerCase();
+  const scripts = SCRIPTS.filter((s) => s.constructs.includes(lead) && !soFar.includes(s.quote.toLowerCase().slice(0, 40)));
+  if (scripts.length) {
+    const s = pick(scripts, 1, seed)[0];
+    used.push(s);
+    out.push(`## Say it in these words`);
+    out.push(`> ${s.quote}`);
+    out.push(`When: ${s.use}`);
+  }
+
+  out.push(`## ${PRACTICE.label}`);
+  out.push(`If this is a problem on your own floor, run the everyday loop: ${PRACTICE.steps.map((x) => x.name).join(", ")}. ${PRACTICE.steps[3].what}`);
+  out.push(`This part is applied work from the workbook. It is not from the book text.`);
+
+  out.push(`## Sources`);
+  out.push(sources(used));
+  return out.join("\n\n");
 }
 
-const AGENDAS = {
-  strategy: "Name the adaptive part of the strategy, separate from the technical install. Two readings of the future, then one test you will actually run.",
-  decision: "The decision is not made until the affected role has spoken and something in the proposal can still change. Write the stop-rule on the board first.",
-  brainstorm: "Collect readings before solutions. A wild idea that ignores who pays is not innovation. Keep one chair for the person who will operate this on a Tuesday.",
-  retro: "What the official story says happened, and what the people closest to the work say happened. Do not vote. Pick the reading you will test.",
-  change: "Say who carries the cost, in time, status, or income. The announcement is not finished until those people have heard it in language that names their burden.",
-  crisis: "Open the channel. A crisis run on directives and withheld information makes people less able to tell you the model is wrong.",
-  calibration: "Review one real person the system would rank, flag, or cut. Ask what the score cannot know. Calibration that never changes a result is a ritual.",
-  update: "Status is not a tour of completed tasks. Each update names one assumption that might be wrong and who would see it first.",
+/* ------------------------------------------------------------------ */
+/* Meeting Architect                                                   */
+/* ------------------------------------------------------------------ */
+
+const MEETING = {
+  strategy: { label: "Strategy / Planning", work: "Separate the adaptive part of the strategy from the technical install. A technical problem is solved with existing expertise. An adaptive challenge requires people to learn.", tools: ["pre-mortem"] },
+  decision: { label: "Decision-Making", work: "The decision is not made until the people it affects have spoken and something in the proposal can still change.", tools: ["independent-first", "counterfactual", "devils-advocate"] },
+  brainstorm: { label: "Brainstorm / Innovation", work: "Collect ideas from the edges first. In the book the most commercially successful ideas came from people at the edge of technical and non-technical roles.", tools: ["devils-advocate"] },
+  retro: { label: "Retrospective", work: "Put the numbers by group on the table, not the average. Treat a gap as a signal to interpret together, not a reason to defend the system.", tools: ["equity-gap-monitor", "quarterly-review"] },
+  change: { label: "Change Communication", work: "Run it as two-way sensemaking. Say what you know, what you do not yet know, and how you will figure it out together.", tools: ["equity-audit"] },
+  crisis: { label: "Crisis Response", work: "Bring together people with different perspectives to make sense of what is happening. Open the channel instead of narrowing it.", tools: ["voice-channels"] },
+  calibration: { label: "Calibration / Review", work: "Review one real person the system would rank, flag, or cut. Ask what the score cannot know.", tools: ["independent-first", "talent-review-question"] },
+  update: { label: "Status Update", work: "Each update names one concern that has been raised and not yet addressed, and who can act on it.", tools: ["quarterly-review"] },
 };
 
-export function designMeeting({ topic, type, duration, participants, context }) {
-  const label = {
-    strategy: "Strategy / Planning",
-    decision: "Decision-Making",
-    brainstorm: "Brainstorm / Innovation",
-    retro: "Retrospective",
-    change: "Change Communication",
-    crisis: "Crisis Response",
-    calibration: "Calibration / Review",
-    update: "Status Update",
-  }[type] || "Working session";
+export const MEETING_TYPES = Object.entries(MEETING).map(([v, m]) => ({ v, l: m.label }));
+
+export function designMeeting({ topic, type, duration, participants, context }, opts = {}) {
+  const seed = opts.seed || 0;
+  const M = MEETING[type] || MEETING.decision;
   const mins = Math.max(20, parseInt(duration, 10) || 60);
-  const blocks = [
-    ["Open", Math.max(5, Math.round(mins * 0.12))],
-    ["Two readings", Math.max(8, Math.round(mins * 0.22))],
-    ["The work", Math.max(10, Math.round(mins * 0.28))],
-    ["Equity check", Math.max(6, Math.round(mins * 0.18))],
-    ["Stop-rule", Math.max(5, Math.round(mins * 0.1))],
-    ["Close in writing", Math.max(4, Math.round(mins * 0.1))],
-  ];
-  const used = blocks.reduce((n, b) => n + b[1], 0);
-  blocks[2][1] += mins - used;
-  const situation = `${topic || "Untitled session"}. ${context || ""}`.trim();
-  const found = pickCase(situation);
-  const lead = pickLead(situation, found?.lead);
-  return [
+  const share = [0.12, 0.2, 0.3, 0.16, 0.12, 0.1];
+  const names = ["Open", "Assess before you look", "The work", "Who carries the cost", "Triggers and voice", "Close in writing"];
+  const blocks = share.map((s, i) => [names[i], Math.max(i === 2 ? 8 : 3, Math.round(mins * s))]);
+  blocks[2][1] += mins - blocks.reduce((n, b) => n + b[1], 0);
+  const situation = `${topic || ""}. ${context || ""}`.trim();
+  const found = matchCases(situation, 1)[0]?.case || null;
+  const lead = leadConstruct(situation, found?.lead || null) || "PS";
+  const c = CONSTRUCTS[lead];
+  const used = [c, found];
+  const open = SCRIPTS.find((s) => s.id === "unsettling");
+  const first = tool("independent-first");
+  const audit = tool("equity-audit");
+  const note = tool("decision-note");
+  used.push(open, first, audit, note);
+
+  const out = [
     `## ${topic || "Working session"}`,
-    `${label}. ${mins} minutes. ${participants || "The people in the room"}. Built from the book, not from a model.`,
+    `${M.label}. ${mins} minutes. ${participants || "The people in the room"}. Built from the book, not from a model.`,
     context ? `Context you gave: ${clip(context, 280)}` : `Add context next time if the room has a live conflict. The agenda can only see what you wrote.`,
-    found ? `## The case to put on the table\n${found.title}, ${found.chapter}. ${found.read}` : `## If no case fits\nUse Chapter 6’s question anyway: which of the five organizations is this room closest to, and who is not yet safe enough to contradict the plan?`,
-    `## Safety opener (${blocks[0][1]} min)`,
-    `Say this, in your words: what is safe to challenge today, including the ranking, the plan, and you. What happens if someone is wrong. What you will do when you are the one who is wrong.`,
-    `## Two readings (${blocks[1][1]} min)`,
-    `One reading from the people who own the plan. One from the people who will feel it first. Do not reconcile them yet.`,
-    `## The work of this meeting (${blocks[2][1]} min)`,
-    AGENDAS[type] || AGENDAS.decision,
-    `Given what you wrote, start from **${CONSTRUCTS[lead].name}.** ${CONSTRUCTS[lead].line}`,
-    `## Equity check (${blocks[3][1]} min)`,
-    `Who is not in this room of ${participants || "these participants"}? Who pays if this ships as written? If you cannot name three groups, you are not ready to call it equitable.`,
-    `## Stop-rule (${blocks[4][1]} min)`,
-    `Write one sentence: we will not leave with a decision if ______. The blank is a missing role, an untested burden, or a score no one can explain.`,
-    `## Close in writing (${blocks[5][1]} min)`,
-    `Before anyone stands up: what changed because of who was here. If nothing changed, write that. Pretending is how safety dies.`,
-  ].join("\n\n");
+  ];
+  if (found) {
+    out.push(`## The case to put on the table`);
+    out.push(`**${found.title}.** ${cite(found)}. ${found.summary}`);
+    if (found.composite) out.push(`> ${honesty(found)}`);
+  }
+  out.push(`## 1. Open (${blocks[0][1]} min)`);
+  out.push(`Say what is open to challenge today, including the plan and you. The book's line for a hard change:`);
+  out.push(`> ${open.quote}`);
+
+  out.push(`## 2. ${first.name} (${blocks[1][1]} min)`);
+  out.push(steps(first));
+
+  out.push(`## 3. The work of this meeting (${blocks[2][1]} min)`);
+  out.push(M.work);
+  out.push(`Given what you wrote, start from **${c.name}.** ${pick(c.leaderQuestions, 1, seed)[0]}`);
+  M.tools.filter((id) => id !== "independent-first").slice(0, 2).forEach((id) => {
+    const t = tool(id);
+    used.push(t);
+    out.push(`### ${t.name}`);
+    out.push(steps(t));
+  });
+
+  out.push(`## 4. Who carries the cost (${blocks[3][1]} min)`);
+  pick(CONSTRUCTS.ECF.leaderQuestions, 2, seed).forEach((q) => out.push(`- ${q}`));
+  out.push(`- Who is not in this room of ${participants || "these participants"}, and whose work changes most?`);
+  used.push(CONSTRUCTS.ECF);
+
+  out.push(`## 5. Triggers and voice (${blocks[4][1]} min)`);
+  out.push(`${audit.steps[3].title}. ${audit.steps[3].text}`);
+  out.push(`${audit.steps[4].title}. ${audit.steps[4].text}`);
+
+  out.push(`## 6. Close in writing (${blocks[5][1]} min)`);
+  out.push(steps(note));
+  out.push(`## Sources`);
+  out.push(sources(used));
+  return out.join("\n\n");
 }
 
-const SCAN_GUIDE = [
-  {
-    category: "Governance and Decision-Making",
-    weak: "Governance is missing when the answer is a title, a vendor, or “IT decided.” Chapter 11 starts with who proposes a tool, who is affected, and who can stop it.",
-    fix: "Name a person affected by the tool and give them a stop. This month, not after procurement.",
-  },
-  {
-    category: "Bias and Equity Monitoring",
-    weak: "Chapter 3: a policy does not test a model. If no one owns differential outcomes after launch, you are waiting for the hearing to do the audit.",
-    fix: "Pick one live system. Write which groups it can harm, and who reads that report on a set date.",
-  },
-  {
-    category: "Psychological Safety and Voice",
-    weak: "If concerns have not been raised in a year, that is not proof of health. It is often proof of silence. Safety is the floor under the other capacities.",
-    fix: "Open the next staff meeting with what is safe to challenge, and protect the first person who uses it.",
-  },
-  {
-    category: "Sensemaking and Transparency",
-    weak: "Chapter 4 and Chapter 5: a score no one can explain is not a decision, and a person who cannot challenge it is not in a governed system.",
-    fix: "Take one real output. Ask what it thinks it knows, what it cannot know, and who must be present before anyone acts.",
-  },
-  {
-    category: "Accountability and Audit",
-    weak: "“The software did it” is not a leadership position. The employer owns the sorting. Chapter 1’s cases are the warning, not a headline.",
-    fix: "Write, in one sentence, who is accountable when the tool discriminates, and where a person appeals.",
-  },
+/* ------------------------------------------------------------------ */
+/* AI Readiness Scanner                                                */
+/* ------------------------------------------------------------------ */
+
+export const SCAN_LEVELS = [
+  { v: 0, label: "Not in place", short: "Not in place" },
+  { v: 1, label: "Discussed, nothing written", short: "Discussed" },
+  { v: 2, label: "In place for some systems", short: "Partly in place" },
+  { v: 3, label: "In place, with a named owner and a review date", short: "In place" },
 ];
 
-function rateAnswer(text) {
-  const t = (text || "").trim().toLowerCase();
-  if (t.length < 12) return "gap";
-  if (/\b(no|none|not yet|don't|do not|unsure|unknown|nobody|no one|n\/a|vendor only|haven't|have not)\b/.test(t)) return "gap";
-  if (/\b(sometimes|partial|partly|plan to|planning|working on|starting|informal|soon)\b/.test(t)) return "partial";
-  return "held";
-}
-
-export function scanReport({ orgName, industry, size, context, answers }) {
-  const lines = [];
-  let gaps = 0;
-  let partials = 0;
-  let held = 0;
-  const actions = [];
-  SCAN_GUIDE.forEach((cat, ci) => {
-    const bits = [0, 1, 2].map((i) => {
-      const raw = answers[`${cat.category}-${i}`] || "";
-      const mark = rateAnswer(raw);
-      if (mark === "gap") gaps += 1;
-      else if (mark === "partial") partials += 1;
-      else held += 1;
-      return { i, raw: clip(raw || "No answer", 160), mark };
-    });
-    const worst = bits.some((b) => b.mark === "gap") ? "Gap" : bits.some((b) => b.mark === "partial") ? "Partial" : "Held";
-    if (worst !== "Held") actions.push(`- **${cat.category}.** ${cat.fix}`);
-    lines.push(`## ${cat.category}: ${worst}`);
-    lines.push(bits.map((b) => `${b.i + 1}. ${b.mark === "held" ? "Held" : b.mark === "partial" ? "Partial" : "Gap"}: ${b.raw}`).join("\n"));
-    if (worst !== "Held") lines.push(cat.weak);
-  });
-  const org = orgName || "This organization";
-  const risk = gaps >= 8 ? "High" : gaps >= 4 ? "Serious" : partials >= 5 ? "Uneven" : "Watchful";
-  const sector = (industry || "").toLowerCase();
-  let sectorNote = "Chapter 14: the same theory is not the same practice in a firm, a hospital, a nonprofit, and an agency. Name which room you are actually in.";
-  if (/health|hospital|clinic/.test(sector)) sectorNote = "You named healthcare. Chapter 14’s warning is a triage or staffing model that looks accurate on average and still misses the patients the training data barely saw. The nurse in Chapter 5 is the test: can a clinician contradict the alert?";
-  else if (/nonprofit|non-profit|ngo|community/.test(sector)) sectorNote = "You named a nonprofit context. Chapter 6’s Community Connect pattern is deciding with the neighborhood, not for it. Speed of a grant cycle is not a reason to skip that.";
-  else if (/public|government|agency|city|school/.test(sector)) sectorNote = "A public mandate does not replace the stop-rule. The people the system sorts still have to be able to appeal it.";
-  return [
-    `# ${org}: readiness from the book`,
-    `${industry || "Sector not named"}. ${size || "Size not named"}. ${context ? clip(context, 220) : "No tools named."}`,
-    `**Risk: ${risk}.** ${held} answers describe a practice in place. ${partials} are partial. ${gaps} are gaps or too thin to count.`,
-    `This reading uses the book’s tests. It does not call a model, and it cannot see what you did not write.`,
-    ...lines,
-    `## Ninety days`,
-    actions.length ? actions.join("\n") : "- The written answers describe practices in place. The next test is whether someone outside the sponsoring team would describe them the same way.",
-    `## Sector`,
-    sectorNote,
-  ].join("\n\n");
-}
-
-const COACH = {
-  reflect: [
-    "What did you do the last time someone brought you bad news about a system or a change?",
-    "Who was not in the room, and what would they have said that you did not want to hear?",
-    "Which capacity were you protecting: integrating the people affected, holding more than one reading, or changing the plan when the burden is uneven?",
-    "What is the one behavior you will stop, because it teaches people to stay quiet?",
-  ],
-  challenge: [
-    "Where are you calling a deployment a learning, or a policy an inclusion practice?",
-    "If the people most affected left the room, would the plan change? If not, you do not have Inclusive Adaptive Capacity yet.",
-    "What average are you using to hide an uneven cost?",
-    "Say the inconvenient version in one sentence, without a softer word.",
-  ],
-  plan: [
-    "Pick one capacity, not three. Which one can someone else hold you to in thirty days?",
-    "Name the meeting you will redesign, the role that must be present, and the stop-rule.",
-    "Name the system you will not let ship unchanged, and the metric you will watch.",
-    "Who is the witness, what is the date, and what would count as done?",
-  ],
-  practice: [
-    "Give me the sentence you will actually say when someone treats the model as the decision.",
-    "Now say the sentence you will use when a senior person calls the pause a delay.",
-    "Who in your real week needs to hear the first sentence, and what will you do if they punish it?",
-    "Write the close you will send after the meeting: what changed because of who was there.",
-  ],
-  review: [
-    "What did you do since last time that a witness could check, and what did you only intend?",
-    "Where did the book’s distinction show up, and where did you slide back to a slogan?",
-    "Which score, human or machine, did you accept too quickly?",
-    "What is the next single move, with a date, not a theme?",
-  ],
+const SCAN_GUIDE = {
+  "Governance and Decision-Making": { construct: "IAC", tool: "governance-committee", test: "Governance is missing when the answer is a title, a vendor, or the IT department. The book's governance questions are whose data, whose perspectives, and whose outcomes.", src: { sourceType: "book", chapter: 12 } },
+  "Bias and Equity Monitoring": { construct: "ECF", tool: "equity-gap-monitor", test: "A non-discrimination policy does not test a model. Outcomes tracked only in the aggregate hide what is happening to one group.", src: { sourceType: "book", chapter: 3 } },
+  "Psychological Safety and Voice": { construct: "SAFETY", tool: "voice-channels", test: "A year with no concerns raised is not proof of health. If voice consistently leads to no action, people stop speaking.", src: { sourceType: "book", chapter: 5 } },
+  "Sensemaking and Transparency": { construct: "PS", tool: "independent-first", test: "A ranking is an opinion the room still has to interpret. If no one can explain it or override it, no one is governing it.", src: { sourceType: "book", chapter: 4 } },
+  "Accountability and Audit": { construct: "ECF", tool: "equity-audit", test: "The employer owns the sorting. In Mobley v. Workday the screening tools were treated as an agent of the employer.", src: { sourceType: "book", chapter: 1 } },
 };
+
+export function scanReport({ orgName, industry, size, context, levels, notes, questions }) {
+  const cats = questions.map((cat) => {
+    const items = cat.questions.map((q, i) => {
+      const key = `${cat.category}-${i}`;
+      return { q, v: levels[key] ?? 0, note: (notes?.[key] || "").trim() };
+    });
+    const avg = items.reduce((n, x) => n + x.v, 0) / items.length;
+    const status = avg < 1 ? "Gap" : avg < 2.4 ? "Partial" : "In place";
+    return { ...cat, items, avg, status, guide: SCAN_GUIDE[cat.category] };
+  });
+  const all = cats.flatMap((c) => c.items);
+  const low = all.filter((x) => x.v <= 1).length;
+  const top = all.filter((x) => x.v === 3).length;
+  const score = Math.round((all.reduce((n, x) => n + x.v, 0) / (all.length * 3)) * 100);
+  const risk = low >= 8 ? "High" : low >= 4 ? "Serious" : low >= 1 ? "Uneven" : "Watchful";
+  const org = orgName || "This organization";
+  const used = [];
+  const out = [
+    `## ${org}: readiness from the book`,
+    `${industry || "Sector not named"}. ${size || "Size not named"}. ${context ? clip(context, 220) : "No tools named."}`,
+    `**Risk: ${risk}. Readiness ${score} of 100.** ${top} of ${all.length} practices are in place with a named owner and a date. ${low} are not in place or only discussed.`,
+    `This reading uses the level you chose for each practice. It cannot see what is actually happening, so score it the way the people affected would.`,
+  ];
+  cats.forEach((cat) => {
+    out.push(`## ${cat.category}: ${cat.status}`);
+    out.push(cat.items.map((x, i) => `${i + 1}. ${SCAN_LEVELS[x.v].short}: ${x.q}${x.note ? ` Note: ${clip(x.note, 140)}` : ""}`).join("\n"));
+    if (cat.status !== "In place") {
+      out.push(`${cat.guide.test} (${short(cat.guide.src)})`);
+      used.push(cat.guide.src);
+    }
+  });
+  const weak = cats.filter((c) => c.status !== "In place").sort((a, b) => a.avg - b.avg);
+  out.push(`## Ninety days`);
+  if (!weak.length) {
+    out.push(`Every category is marked in place. The next test is whether someone outside the sponsoring team would mark it the same way. Then put the quarterly review on the calendar.`);
+  } else {
+    const windows = ["Days 1 to 30", "Days 31 to 60", "Days 61 to 90"];
+    weak.slice(0, 3).forEach((cat, i) => {
+      const t = tool(cat.guide.tool);
+      used.push(t);
+      out.push(`### ${windows[i]}: ${cat.category}`);
+      out.push(`Use the ${t.name} (${short(t)}).`);
+      out.push(steps(t));
+    });
+  }
+  const q = tool("quarterly-review");
+  used.push(q);
+  out.push(`### Every quarter after that`);
+  out.push(steps(q));
+
+  const sector = (industry || "").toLowerCase();
+  const sec = SECTORS.find((s) => s.match.some((m) => sector.includes(m)));
+  out.push(`## Sector`);
+  out.push(sec ? sec.note : `The same theory is not the same practice in a firm, a hospital, a nonprofit, and an agency. Name which room you are in before you copy another sector's fix.`);
+  used.push(sec || { sourceType: "book", chapter: 14 });
+  out.push(`## Sources`);
+  out.push(sources(used));
+  return { text: out.join("\n\n"), score, risk, cats: cats.map((c) => ({ category: c.category, status: c.status, pct: Math.round((c.avg / 3) * 100), color: c.color })) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Leadership Coach                                                    */
+/* ------------------------------------------------------------------ */
 
 const MODE_LINE = {
   reflect: "Reflect stays with a real moment. Do not generalize yet.",
   challenge: "Challenge is not an insult. It is the distinction the book will not let you blur.",
-  plan: "A plan is three moves a witness can see. Vision language does not count.",
+  plan: "A plan is a move someone else can check, with a name and a date.",
   practice: "Practice is the sentence you will say, not a theory of what you might say.",
   review: "Review counts only what already happened.",
 };
 
-export function coachOpen(mode, goal) {
-  const seq = COACH[mode] || COACH.reflect;
-  return [`Goal on the table: ${goal?.trim() || "become the kind of leader the book describes."}`, MODE_LINE[mode] || MODE_LINE.reflect, seq[0]].join("\n\n");
-}
-
-export function coachReply({ mode, goal, history }) {
-  const seq = COACH[mode] || COACH.reflect;
-  const users = (history || []).filter((m) => m.role === "user");
-  const last = users[users.length - 1]?.content || "";
-  const lead = pickLead(`${goal || ""} ${last}`, null);
-  const idx = Math.min(users.length, seq.length - 1);
-  return [
-    `You said: “${clip(last, 240)}”`,
-    `That sits closest to **${CONSTRUCTS[lead].name}.** ${CONSTRUCTS[lead].line}`,
-    seq[idx],
-    users.length >= seq.length ? "You have walked the questions in this mode. Switch modes, or write the answer into this week’s journal with a page number." : "Answer in the specific, not the slogan.",
-  ].join("\n\n");
-}
-
-const DIMS = [
-  ["iac", "Inclusive Adaptive Capacity", "Put the people the system affects inside the design, not only the announcement."],
-  ["ps", "Participatory Sensemaking", "Hold a second reading of the score long enough to test it."],
-  ["ecf", "Equity-Centered Flexibility", "Change the plan where the burden is uneven. Do not brief the average."],
-  ["psy", "Psychological safety", "Make it survivable to say the model is wrong."],
+const REVIEW = [
+  "What did you do since last time that someone else could check, and what did you only intend?",
+  "Which score, human or machine, did you accept too quickly?",
+  "Where did you see a gap between groups, and who was in the room when it was discussed?",
+  "What is the next single move, with a date?",
 ];
 
-export function gapReport({ leader, rater, self, team }) {
-  const rows = DIMS.map(([id, name, move]) => {
+function pool(mode, lead) {
+  const c = CONSTRUCTS[lead];
+  if (mode === "challenge") {
+    return [
+      ...c.isNot.map((x, i) => ({ id: `not-${lead}-${i}`, src: c, text: `The book says ${c.name} is not this: “${x}” Where in your week does that describe you?` })),
+      ...c.failureSigns.map((x, i) => ({ id: `fail-${lead}-${i}`, src: c, text: `A failure sign from the book: “${x}” When did you last see it, and what did you do?` })),
+    ];
+  }
+  if (mode === "plan") {
+    return MOVES[lead].map((m, i) => ({ id: `move-${lead}-${i}`, src: m, text: `A move from ${short(m)}: “${m.text}” Who will do it, by what date, and who can check that it happened?` }));
+  }
+  if (mode === "practice") {
+    return SCRIPTS.filter((s) => s.constructs.includes(lead)).map((s) => ({ id: `script-${s.id}`, src: s, script: s, text: `The situation: ${s.use} Write the sentence you would actually say.` }));
+  }
+  if (mode === "review") {
+    const q = tool("quarterly-review");
+    return [
+      ...REVIEW.map((t, i) => ({ id: `review-${i}`, src: q, text: t })),
+      ...q.steps.map((s) => ({ id: `quarter-${s.n}`, src: q, text: `From the quarterly review: ${s.text}` })),
+    ];
+  }
+  return [
+    ...c.leaderQuestions.map((x, i) => ({ id: `lq-${lead}-${i}`, src: c, text: x })),
+    ...DIAGNOSTICS.filter((d) => d.constructs.includes(lead)).flatMap((d) => d.questions.map((x, i) => ({ id: `diag-${d.chapter}-${i}`, src: d, text: x }))),
+  ];
+}
+
+function nextQuestion(mode, lead, used, seed) {
+  const order = [lead, ...ORDER.filter((k) => k !== lead)];
+  for (const k of order) {
+    const open = pool(mode, k).filter((q) => !used.includes(q.id));
+    if (open.length) return open[seed % open.length];
+  }
+  return null;
+}
+
+export function coachOpen(mode, goal, opts = {}) {
+  const seed = opts.seed || 0;
+  const lead = leadConstruct(goal || "", ORDER[seed % 4]);
+  const q = nextQuestion(mode, lead, [], seed);
+  return {
+    id: q.id,
+    text: [`Goal on the table: ${goal?.trim() || "become the kind of leader the book describes."}`, MODE_LINE[mode] || MODE_LINE.reflect, q.text, `Source: ${cite(q.src)}.`].join("\n\n"),
+  };
+}
+
+export function coachReply({ mode, goal, history, used = [], seed = 0 }) {
+  const users = (history || []).filter((m) => m.role === "user");
+  const last = users[users.length - 1]?.content || "";
+  const lead = leadConstruct(`${last} ${goal || ""}`, ORDER[(users.length + seed) % 4]);
+  const c = CONSTRUCTS[lead];
+  const out = [`You said: “${clip(last, 240)}”`];
+  const lastId = used[used.length - 1] || "";
+  if (lastId.startsWith("script-")) {
+    const s = SCRIPTS.find((x) => `script-${x.id}` === lastId);
+    if (s) out.push(`The book's line for that moment: “${s.quote}” (${short(s)}). Keep yours if it is more specific to your room.`);
+  } else {
+    out.push(`That sits closest to **${c.name}.** ${pick(c.isNot, 1, users.length + seed)[0]}`);
+  }
+  const q = nextQuestion(mode, lead, used, seed + users.length);
+  if (!q) {
+    out.push("You have worked through every question in this mode. Switch modes, or take your last answer into this week's journal with a page number.");
+    return { id: null, text: out.join("\n\n") };
+  }
+  out.push(q.text);
+  out.push(`Source: ${cite(q.src)}. Answer in the specific, not the slogan.`);
+  return { id: q.id, text: out.join("\n\n") };
+}
+
+/* ------------------------------------------------------------------ */
+/* 360 Feedback                                                        */
+/* ------------------------------------------------------------------ */
+
+const DIMS = [
+  ["iac", "IAC"], ["ps", "PS"], ["ecf", "ECF"], ["psy", "SAFETY"],
+];
+
+/** 20 ratings of 1 to 5 packed into a short code a rater can send back. */
+export function encodeRatings(values) {
+  if (values.length !== 20 || values.some((v) => !(v >= 1 && v <= 5))) return null;
+  let n = 0n;
+  for (const v of values) n = n * 5n + BigInt(v - 1);
+  const sum = values.reduce((a, v, i) => a + v * (i + 1), 0) % 36;
+  return `AILT-${n.toString(36).toUpperCase().padStart(9, "0")}${sum.toString(36).toUpperCase()}`;
+}
+
+export function decodeRatings(code) {
+  const m = /^AILT-([0-9A-Z]{9})([0-9A-Z])$/.exec((code || "").trim().toUpperCase());
+  if (!m) return null;
+  let n = 0n;
+  for (const ch of m[1]) n = n * 36n + BigInt(parseInt(ch, 36));
+  const values = [];
+  for (let i = 0; i < 20; i++) { values.unshift(Number(n % 5n) + 1); n /= 5n; }
+  if (n !== 0n) return null;
+  const sum = values.reduce((a, v, i) => a + v * (i + 1), 0) % 36;
+  return sum.toString(36).toUpperCase() === m[2] ? values : null;
+}
+
+export const MIN_RATERS = 3;
+
+export function gapReport({ leader, self, team, raters }) {
+  const rows = DIMS.map(([id, key]) => {
+    const c = CONSTRUCTS[key];
     const s = self[id] || 0;
     const t = team[id] || 0;
     const gap = s - t;
     let note = "Close enough to treat as a shared picture.";
-    if (gap >= 15) note = "You rate yourself higher than the team. That gap is a blind spot until you ask them what they see.";
-    else if (gap <= -15) note = "The team rates you higher than you rate yourself. Do not hide in modesty. Ask what they are counting, and whether it survives a hard decision.";
-    return { id, name, move, s, t, gap, note };
+    if (gap >= 15) note = "You rate yourself higher than the team does. That gap is a blind spot until you ask them what they see.";
+    else if (gap <= -15) note = "The team rates you higher than you rate yourself. Ask what they are counting, and whether it survives a hard decision.";
+    return { id, key, name: c.name, s, t, gap, note };
   });
   const worst = [...rows].sort((a, b) => a.t - b.t)[0];
   const widest = [...rows].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))[0];
+  const moves = pick(MOVES[worst.key], 3, raters);
+  const used = [CONSTRUCTS[worst.key], ...moves, { sourceType: "book", chapter: 12 }];
   return [
-    `# ${leader || "Leader"}: self against the team`,
-    `Rater: ${rater || "Not named"}. Scores are the percent of the short scale, computed on this device.`,
-    ...rows.map((r) => `## ${r.name}\nSelf ${r.s}%. Team ${r.t}%. Gap ${r.gap > 0 ? "+" : ""}${r.gap}.\n\n${r.note}`),
+    `## ${leader || "Leader"}: self against the team`,
+    `${raters} raters. Team numbers are the average across all of them. No single response is shown.`,
+    ...rows.map((r) => `### ${r.name}\nSelf ${r.s}%. Team ${r.t}%. Gap ${r.gap > 0 ? "+" : ""}${r.gap}.\n\n${r.note}`),
     `## Where to work`,
-    `The lowest team score is **${worst.name}** at ${worst.t}%. ${worst.move}`,
-    `The widest gap is **${widest.name}** (${widest.gap > 0 ? "+" : ""}${widest.gap}). Chapter 12: the leader this theory requires can hear the answer they did not want. Ask ${rater || "the rater"} what behavior produced the team number. Do not explain it away in the same meeting.`,
+    `The lowest team score is **${worst.name}** at ${worst.t}%. ${CONSTRUCTS[worst.key].definition}`,
+    `The widest gap is **${widest.name}** (${widest.gap > 0 ? "+" : ""}${widest.gap}). Ask the team what behavior produced their number. Do not explain it away in the same meeting.`,
     `## Thirty days`,
-    `1. One meeting redesigned so ${worst.name.toLowerCase()} can be seen by someone who is not you.`,
-    `2. A witness and a date.`,
-    `3. Write what changed. If nothing changed, write that.`,
+    ...moves.map((m, i) => `${i + 1}. ${m.text} (${short(m)})`),
+    `${moves.length + 1}. Name who will check each one, and the date.`,
+    `## Sources`,
+    sources(used),
   ].join("\n\n");
 }
 
-export function readProfile(parts) {
-  const known = parts.filter((p) => p.ans > 0);
+/* ------------------------------------------------------------------ */
+/* Self-Assessment reading                                             */
+/* ------------------------------------------------------------------ */
+
+export function assessmentReading(answers, opts = {}) {
+  const seed = opts.seed || 0;
+  const sc = scoreInstrument(answers);
+  const known = ORDER.filter((k) => sc[k].answered > 0);
   if (!known.length) return "Mark the items before you read a pattern.";
-  const low = [...known].sort((a, b) => a.pct - b.pct)[0];
-  const high = [...known].sort((a, b) => b.pct - a.pct)[0];
-  return `The lowest marked capacity is ${low.title} at ${low.pct}%. That is the one to take into the course, not all four at once. The strongest is ${high.title} at ${high.pct}%. A high score you never let contradict a model is still unfinished. Chapter 7 treats the instrument as a diagnosis, not a number to post.`;
+  const low = [...known].sort((a, b) => sc[a].pct - sc[b].pct)[0];
+  const high = [...known].sort((a, b) => sc[b].pct - sc[a].pct)[0];
+  const c = CONSTRUCTS[low];
+  const lowest = INSTRUMENT.items
+    .filter((i) => answers[i.n])
+    .map((i) => ({ ...i, eff: i.reverse ? 8 - answers[i.n] : answers[i.n] }))
+    .sort((a, b) => a.eff - b.eff)
+    .slice(0, 3);
+  const moves = pick(MOVES[low], 3, seed);
+  const d = DIAGNOSTICS.find((x) => x.constructs[0] === low) || DIAGNOSTICS[0];
+  const out = [
+    `## Where to start`,
+    `The lowest capacity is **${c.name}** at ${sc[low].pct}%. Take that one into the course, not all four at once.`,
+    c.definition,
+    `The strongest is ${CONSTRUCTS[high].name} at ${sc[high].pct}%. A high score that has never been tested against a hard decision is still unfinished.`,
+    `## The three items you rated lowest`,
+    ...lowest.map((i, n) => `${n + 1}. Item ${i.n}: ${i.text}${i.reverse ? " (You agreed. On this item, agreement is the low score.)" : ""}`),
+    `## What to do about it`,
+    ...moves.map((m, n) => `${n + 1}. ${m.text} (${short(m)})`),
+    `## Three questions for your team`,
+    ...d.questions.map((q) => `- ${q}`),
+    `## Read this before you share the numbers`,
+    `${INSTRUMENT.status} ${INSTRUMENT.referent}`,
+    `## Sources`,
+    sources([INSTRUMENT, c, ...moves, d]),
+  ];
+  return out.join("\n\n");
 }
+
+export const PATTERN_COUNT = PATTERNS.length;
+export const CASE_COUNT = CASES.length;

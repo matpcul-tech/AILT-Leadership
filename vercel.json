@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/tools/:id", "destination": "/#/tools/:id", "permanent": false },
+    { "source": "/course", "destination": "/#/course", "permanent": false },
+    { "source": "/privacy", "destination": "/#/privacy", "permanent": false }
+  ]
+}
