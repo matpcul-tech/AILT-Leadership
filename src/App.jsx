@@ -164,9 +164,9 @@ const TOOLS = [
   { id: "advisor", does: "Get a reading on a real situation", title: "Leadership Advisor", desc: "Describe a situation. The reading matches it to the book’s cases and names the chapter for every line.", tag: "From the book" },
   { id: "assessment", does: "Rate your organization on 52 items", title: "Self-Assessment", desc: "The 52-item instrument from Appendix A. Saved on this device so you can retake it and compare.", tag: "Appendix A" },
   { id: "meeting", does: "Build a timed, inclusive agenda", title: "Meeting Architect", desc: "A timed agenda built from the book’s tools, ending in a written decision note. Prints on one page.", tag: "From the book" },
-  { id: "scanner", does: "Check your AI governance for gaps", title: "AI Readiness Scanner", desc: "Fifteen practices. You mark how far along each one is and get a ninety-day list.", tag: "On this device" },
+  { id: "scanner", does: "Check your AI governance for gaps", title: "AI Readiness Scanner", desc: "Fifteen practices. You mark how far along each one is and get a ninety-day list built from the book’s tools. Saved on this device.", tag: "Book-based" },
   { id: "coach", does: "Think it through with guided questions", title: "Leadership Coach", desc: "Five modes of questions drawn from the book. Your thread is saved on this device.", tag: "From the book" },
-  { id: "360", does: "Compare your view with your team’s", title: "360 Feedback", desc: "Self versus team on twenty behaviors. Your team rates you from their own phones.", tag: "Anonymous" },
+  { id: "360", does: "Compare your view with your team’s", title: "360 Feedback", desc: "Self versus team on twenty behaviors. Your team rates you anonymously from their own phones. The next steps come from the book.", tag: "Book-based" },
   { id: "framelab", does: "Build a playbook for a hard room", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
 ];
 
