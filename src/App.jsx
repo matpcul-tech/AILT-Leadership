@@ -139,12 +139,12 @@ const FRAMELAB_URL = "https://framelab-virid.vercel.app";
 
 const TOOLS = [
   { id: "advisor", does: "Get a reading on a real situation", title: "Leadership Advisor", desc: "Describe a situation. The reading matches it to the book’s cases and names the chapter for every line.", tag: "From the book" },
+  { id: "framelab", does: "Build a playbook for a hard room", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
   { id: "assessment", does: "Rate your organization on 52 items", title: "Self-Assessment", desc: "The 52-item instrument from Appendix A. Saved on this device so you can retake it and compare.", tag: "Appendix A" },
   { id: "meeting", does: "Build a timed, inclusive agenda", title: "Meeting Architect", desc: "A timed agenda built from the book’s tools, ending in a written decision note. Prints on one page.", tag: "From the book" },
   { id: "scanner", does: "Check your AI governance for gaps", title: "AI Readiness Scanner", desc: "Fifteen practices, each traced to the book and to a published standard or study. You get a ninety-day list from the book’s tools. Saved on this device.", tag: "Book and research" },
   { id: "coach", does: "Think it through with guided questions", title: "Leadership Coach", desc: "Five modes of questions drawn from the book. Your thread is saved on this device.", tag: "From the book" },
   { id: "360", does: "Compare your view with your team’s", title: "360 Feedback", desc: "Self versus team on twenty behaviors drawn from the book’s Appendix A. Your team rates you anonymously from their own phones.", tag: "Book and research" },
-  { id: "framelab", does: "Build a playbook for a hard room", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
 ];
 
 function RenderMd({ text }) {
