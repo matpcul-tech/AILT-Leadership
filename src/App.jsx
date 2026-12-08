@@ -904,7 +904,7 @@ function CourseRequest({ teach, onPrivacy }) {
       <div style={{ fontSize: 13, color: T, lineHeight: 1.7, marginBottom: 14 }}>Open them here. Print the workbook if you write by hand.</div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <a href={COURSE_OVERVIEW_PDF} target="_blank" rel="noopener noreferrer" style={btn}>Course overview</a>
-        <a href={COURSE_WORKBOOK_PDF} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: "transparent", color: G, border: `1px solid ${G}40` }}>Participant workbook</a>
+        <a href={COURSE_WORKBOOK_PDF} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: "transparent", color: G, border: `1px solid ${G}40` }}>Course workbook</a>
       </div>
     </div>
   );
