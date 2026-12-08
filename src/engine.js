@@ -6,10 +6,11 @@
 import {
   CONSTRUCTS, PREDICTIONS, ADAPTIVE_INEQUITY, CASES, PATTERNS, TOOLS, MOVES, SCRIPTS,
   DIAGNOSTICS, SECTORS, INSTRUMENT, HONESTY_LINES, PRACTICE, FOLLOW_UPS,
+  RESEARCH, SCANNER_SET, F360_BASIS, BASIS_NOTE, EVIDENCE,
   matchCases, leadConstruct, pick, cite, scoreInstrument,
 } from "./data/ailt-db.js";
 
-export { FOLLOW_UPS, INSTRUMENT, scoreInstrument, CONSTRUCTS };
+export { FOLLOW_UPS, INSTRUMENT, scoreInstrument, CONSTRUCTS, SCANNER_SET, BASIS_NOTE };
 
 const ORDER = ["IAC", "PS", "ECF", "SAFETY"];
 const tool = (id) => TOOLS.find((t) => t.id === id);
@@ -219,6 +220,74 @@ export function designMeeting({ topic, type, duration, participants, context }, 
 }
 
 /* ------------------------------------------------------------------ */
+/* Basis: what a Scanner practice or a 360 behavior was built from      */
+/* ------------------------------------------------------------------ */
+
+const paper = (id) => RESEARCH.find((x) => x.id === id);
+const list = (a) => (a.length < 2 ? a.join("") : a.length === 2 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`);
+const itemsText = (nums) => (nums && nums.length ? `Appendix A ${nums.length > 1 ? "items" : "item"} ${list(nums)}` : "");
+const refText = (x) => { const p = paper(x.id); return p ? `${p.cite}${x.at ? `, ${x.at}` : ""}` : ""; };
+const refLine = (p) => `- ${p.ref}${p.url ? ` ${p.url}` : ""}`;
+
+function bookParts(b = {}) {
+  const out = [];
+  if (b.items && b.items.length) out.push(itemsText(b.items));
+  if (b.tool) { const t = tool(b.tool); out.push(`${t.name} (${short(t)})`); }
+  if (b.script) { const sc = SCRIPTS.find((x) => x.id === b.script); out.push(`the question "${sc.quote}" (${short(sc)})`); }
+  if (b.case) { const k = CASES.find((x) => x.id === b.case); out.push(`${k.title} (${short(k)})`); }
+  return out;
+}
+
+/** One line under a Scanner practice. */
+export function scannerBasis(category, i) {
+  const it = SCANNER_SET.find((c) => c.category === category)?.items[i];
+  if (!it) return "";
+  const book = bookParts(it.book);
+  const res = it.research.map(refText).filter(Boolean);
+  return [book.length ? `From the book: ${book.join("; ")}.` : "", res.length ? `Published support: ${res.join("; ")}.` : ""].filter(Boolean).join(" ");
+}
+
+/** One line under a 360 behavior. dim is iac, ps, ecf, or psy. */
+export function f360Basis(dim, i) {
+  const d = F360_BASIS[dim];
+  const it = d?.items[i];
+  if (!it) return "";
+  const res = (it.research || []).map(refText).filter(Boolean);
+  return [it.items.length ? `From the book: ${itemsText(it.items)}.` : "", res.length ? `Published support: ${res.join("; ")}.` : ""].filter(Boolean).join(" ");
+}
+
+const uniq = (ids) => [...new Set(ids)].map(paper).filter(Boolean);
+const scannerPapers = (keep = () => true) => uniq(SCANNER_SET.flatMap((c) => c.items.flatMap((it, i) => (keep(c.category, i) ? it.research.map((x) => x.id) : []))));
+const f360Papers = (dims = Object.keys(F360_BASIS)) => uniq(dims.flatMap((k) => [...F360_BASIS[k].research, ...F360_BASIS[k].items.flatMap((it) => it.research || [])].map((x) => x.id)));
+const evidenceLine = (id) => { const ev = EVIDENCE.find((x) => x.id === id); return ev ? `- ${ev.cite}, as reported in the book (${short(ev)}): ${ev.claim} ${ev.stat}.` : ""; };
+const withNotes = (papers) => papers.map((p) => `${refLine(p)}\n${p.finding}${p.note ? ` ${p.note}` : ""}`).join("\n\n");
+
+/** The full source page for a tool, shown before the user starts. */
+export function basisPage(which, behaviors = null) {
+  if (which === "scanner") {
+    return [
+      "## What the fifteen practices are built on",
+      "The questions were written for this tool. They are not quoted from the book. Each one is traced to the book's proposed instrument in Appendix A or to one of the book's tools, and to a published standard, regulation, or study. The line under each question names both.",
+      "The report's readings and ninety-day steps come from the book.",
+      `**${BASIS_NOTE}**`,
+      "## Published research and standards",
+      withNotes(scannerPapers()),
+    ].join("\n\n");
+  }
+  return [
+    "## Where the twenty behaviors come from",
+    "Eighteen of the twenty restate an item from the book's proposed instrument in Appendix A for one leader. Two draw on published research instead. The list below names the source of each one.",
+    "Appendix A describes the organization and the team, and it has not yet undergone formal psychometric validation. Rewording its items for one leader is an adaptation, and it is no more validated than the instrument.",
+    `**${BASIS_NOTE}**`,
+    ...(behaviors ? ["## Each behavior and its source", Object.keys(F360_BASIS).flatMap((k) => (behaviors[k] || []).map((b, i) => `${b} ${f360Basis(k, i)}`)).map((x, i) => `${i + 1}. ${x}`).join("\n")] : []),
+    "## Evidence the book reports for each area",
+    Object.keys(F360_BASIS).flatMap((k) => F360_BASIS[k].evidence.map(evidenceLine)).filter(Boolean).join("\n"),
+    "## Published research",
+    withNotes(f360Papers()),
+  ].join("\n\n");
+}
+
+/* ------------------------------------------------------------------ */
 /* AI Readiness Scanner                                                */
 /* ------------------------------------------------------------------ */
 
@@ -294,6 +363,12 @@ export function scanReport({ orgName, industry, size, context, levels, notes, qu
   used.push(sec || { sourceType: "book", chapter: 14 });
   out.push(`## Sources`);
   out.push(sources(used));
+  const open = scannerPapers((category, i) => (levels[`${category}-${i}`] ?? 0) < 3);
+  if (open.length) {
+    out.push(`## Published research and standards behind the open practices`);
+    out.push(`These support the practices you marked as not fully in place. ${BASIS_NOTE}`);
+    out.push(open.map(refLine).join("\n"));
+  }
   return { text: out.join("\n\n"), score, risk, cats: cats.map((c) => ({ category: c.category, status: c.status, pct: Math.round((c.avg / 3) * 100), color: c.color })) };
 }
 
@@ -443,6 +518,10 @@ export function gapReport({ leader, self, team, raters }) {
     `${moves.length + 1}. Name who will check each one, and the date.`,
     `## Sources`,
     sources(used),
+    `## Where the behaviors come from`,
+    `Eighteen of the twenty behaviors restate an item from the book's proposed instrument in Appendix A for one leader. That instrument has not yet undergone formal psychometric validation. ${BASIS_NOTE}`,
+    `Published research behind ${worst.name}:`,
+    f360Papers([worst.id]).map(refLine).join("\n"),
   ].join("\n\n");
 }
 

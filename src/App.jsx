@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { advise, needsFollowUp, designMeeting, MEETING_TYPES, scanReport, SCAN_LEVELS, coachOpen, coachReply, gapReport, encodeRatings, decodeRatings, MIN_RATERS, assessmentReading, FOLLOW_UPS, INSTRUMENT, scoreInstrument } from "./engine.js";
+import { advise, needsFollowUp, designMeeting, MEETING_TYPES, scanReport, SCAN_LEVELS, coachOpen, coachReply, gapReport, encodeRatings, decodeRatings, MIN_RATERS, assessmentReading, FOLLOW_UPS, INSTRUMENT, scoreInstrument, SCANNER_SET, scannerBasis, basisPage } from "./engine.js";
 import { useSaved, nextSeed, copyText, download, printText, clearTools, exportEverything, hasSavedData } from "./store.js";
 import { Program } from "./program.jsx";
 import { MODULES } from "./curriculum.js";
@@ -108,33 +108,10 @@ const F360_DIMS = Object.keys(F360_ITEMS);
 const F360_KEYS = F360_DIMS.flatMap((d) => F360_ITEMS[d].items.map((_, i) => `${d}-${i}`));
 const C_COLOR = { IAC: "#2563eb", PS: "#0d9488", ECF: "#dc2626", SAFETY: "#7c3aed" };
 
-const SCANNER_QUESTIONS = [
-  { category: "Governance and Decision-Making", color: "#2563eb", questions: [
-    "Who is involved in decisions about which AI tools to deploy?",
-    "Are there employees from diverse backgrounds, functions, and levels on any AI governance committee?",
-    "How are frontline workers informed or consulted about AI deployments that affect their roles?",
-  ]},
-  { category: "Bias and Equity Monitoring", color: "#dc2626", questions: [
-    "Do you test AI systems for differential outcomes across demographic groups before deployment?",
-    "Who is responsible for monitoring AI outputs for equity issues after launch?",
-    "Have you documented which employee populations are most affected by each AI system?",
-  ]},
-  { category: "Psychological Safety and Voice", color: "#7c3aed", questions: [
-    "Can employees raise concerns about AI tools without fear of retaliation?",
-    "Have any AI concerns been raised and addressed in the past 12 months?",
-    "Is there a formal channel to report problematic AI behavior?",
-  ]},
-  { category: "Sensemaking and Transparency", color: "#0d9488", questions: [
-    "Can employees understand why an AI system made a specific decision about them?",
-    "Are AI recommendations explained in plain language to affected employees?",
-    "Do managers know how to interpret and override AI recommendations?",
-  ]},
-  { category: "Accountability and Audit", color: G, questions: [
-    "Is there a complete audit trail of AI-assisted hiring, promotion, or performance decisions?",
-    "Has any AI vendor provided independent bias testing documentation?",
-    "Who is legally accountable if an AI system produces discriminatory outcomes?",
-  ]},
-];
+// The fifteen practices live in the database with the source of each one.
+const SCAN_COLORS = ["#2563eb", "#dc2626", "#7c3aed", "#0d9488", G];
+const SCANNER_QUESTIONS = SCANNER_SET.map((c, i) => ({ category: c.category, color: SCAN_COLORS[i], questions: c.items.map((x) => x.q) }));
+const F360_BEHAVIORS = Object.fromEntries(Object.keys(F360_ITEMS).map((k) => [k, F360_ITEMS[k].items.map((x) => x[1])]));
 
 const COACH_MODES = [
   { id: "reflect", label: "Reflect", icon: "eye", desc: "Questions from the book about a real moment" },
@@ -164,9 +141,9 @@ const TOOLS = [
   { id: "advisor", does: "Get a reading on a real situation", title: "Leadership Advisor", desc: "Describe a situation. The reading matches it to the book’s cases and names the chapter for every line.", tag: "From the book" },
   { id: "assessment", does: "Rate your organization on 52 items", title: "Self-Assessment", desc: "The 52-item instrument from Appendix A. Saved on this device so you can retake it and compare.", tag: "Appendix A" },
   { id: "meeting", does: "Build a timed, inclusive agenda", title: "Meeting Architect", desc: "A timed agenda built from the book’s tools, ending in a written decision note. Prints on one page.", tag: "From the book" },
-  { id: "scanner", does: "Check your AI governance for gaps", title: "AI Readiness Scanner", desc: "Fifteen practices. You mark how far along each one is and get a ninety-day list built from the book’s tools. Saved on this device.", tag: "Book-based" },
+  { id: "scanner", does: "Check your AI governance for gaps", title: "AI Readiness Scanner", desc: "Fifteen practices, each traced to the book and to a published standard or study. You get a ninety-day list from the book’s tools. Saved on this device.", tag: "Book and research" },
   { id: "coach", does: "Think it through with guided questions", title: "Leadership Coach", desc: "Five modes of questions drawn from the book. Your thread is saved on this device.", tag: "From the book" },
-  { id: "360", does: "Compare your view with your team’s", title: "360 Feedback", desc: "Self versus team on twenty behaviors. Your team rates you anonymously from their own phones. The next steps come from the book.", tag: "Book-based" },
+  { id: "360", does: "Compare your view with your team’s", title: "360 Feedback", desc: "Self versus team on twenty behaviors drawn from the book’s Appendix A. Your team rates you anonymously from their own phones.", tag: "Book and research" },
   { id: "framelab", does: "Build a playbook for a hard room", title: "FrameLab", desc: "A situation engine that builds printable playbooks for sales, testimony, and high-control rooms. Opens on its own site.", tag: "Companion tool", href: FRAMELAB_URL },
 ];
 
@@ -195,6 +172,15 @@ function RenderMd({ text }) {
         return <div key={i} style={{ fontSize: 13, color: T, lineHeight: 1.7, marginBottom: 4 }}>{line}</div>;
       })}
     </>
+  );
+}
+
+function Basis({ label, text }) {
+  return (
+    <details style={{ marginTop: 16, border: `1px solid ${G}18`, borderRadius: 10, background: D2 }}>
+      <summary style={{ padding: "13px 16px", fontSize: 12, fontWeight: 700, color: G, letterSpacing: 1, textTransform: "uppercase", cursor: "pointer" }}>{label}</summary>
+      <div style={{ padding: "0 16px 16px", overflowWrap: "anywhere" }}><RenderMd text={text} /></div>
+    </details>
   );
 }
 
@@ -483,6 +469,7 @@ function ScannerTool({ onBack }) {
             <button onClick={() => patch({ step: 1 })} style={{ ...BTN, padding: 14, fontSize: 14, marginTop: 6 }}>{answered ? `Continue (${answered} of 15 answered)` : "Begin"} →</button>
           </div>
         </Card>
+        <Basis label="What these practices are built on" text={basisPage("scanner")} />
       </ToolBody>
     </div>
   );
@@ -505,7 +492,8 @@ function ScannerTool({ onBack }) {
           const key = `${cat.category}-${i}`;
           return (
             <Card key={key} style={{ marginBottom: 14, padding: 18, border: `1px solid ${isSet(key) ? cat.color + "40" : G + "10"}` }}>
-              <div style={{ fontSize: 14, color: L, lineHeight: 1.55, marginBottom: 12 }}>{i + 1}. {q}</div>
+              <div style={{ fontSize: 14, color: L, lineHeight: 1.55, marginBottom: 6 }}>{i + 1}. {q}</div>
+              <div style={{ fontSize: 11, color: T, lineHeight: 1.55, marginBottom: 12 }}>{scannerBasis(cat.category, i)}</div>
               {SCAN_LEVELS.map((lv) => {
                 const on = s.levels[key] === lv.v;
                 return <button key={lv.v} onClick={() => patch((p) => ({ levels: { ...p.levels, [key]: lv.v } }))} style={{ display: "block", width: "100%", textAlign: "left", marginBottom: 6, padding: "10px 12px", borderRadius: 8, border: `1px solid ${on ? cat.color : D3}`, background: on ? cat.color + "25" : "transparent", color: on ? L : T, fontSize: 13, fontWeight: on ? 600 : 500, cursor: "pointer", fontFamily: "inherit" }}>{lv.label}</button>;
@@ -742,6 +730,7 @@ function FeedbackTool({ onBack }) {
           <input value={s.leader} onChange={(e) => patch({ leader: e.target.value })} placeholder="e.g., Alex Johnson" style={IS} />
         </Card>
         <button onClick={() => patch({ step: 1 })} disabled={!s.leader.trim()} style={{ ...BTN, width: "100%", padding: 14, fontSize: 14, ...off(s.leader.trim()) }}>Rate yourself first →</button>
+        <Basis label="Where the twenty behaviors come from" text={basisPage("360", F360_BEHAVIORS)} />
       </ToolBody>
     </div>
   );
