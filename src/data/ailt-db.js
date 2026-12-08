@@ -8,6 +8,11 @@
  *               It is NOT in the book and must never cite a chapter.
  *   "site"    = language that exists only on the site (for example "stop-rule",
  *               "two readings", "witness"). It extends the book. It is not in it.
+ *   "research" = published work outside the book: peer-reviewed studies, federal
+ *               standards and regulations, and court orders. Each entry carries a
+ *               full reference and was checked against the publisher or the
+ *               issuing agency. Research entries support a practice or a behavior.
+ *               They do not test AILT and must never be worded as if they did.
  *
  * Summaries are paraphrased. `quote` fields are the author's own sentences.
  * Composite cases are marked composite: true and must be shown as illustrations.
@@ -1010,6 +1015,236 @@ export const EVIDENCE = [
   { id: "eeoc", stat: "More than 200 applicants, $365,000 settlement", claim: "First AI employment discrimination settlement.", cite: "EEOC (2023)", caveat: null, ...book("C") },
 ];
 
+/* ------------------------------------------------------------------ */
+/* RESEARCH: published work outside the book.                          */
+/* Every entry was checked against its publisher or issuing agency.     */
+/* `finding` is a paraphrase. `note` states the limit of the source.    */
+/* These entries support a practice. None of them tests AILT.          */
+/* ------------------------------------------------------------------ */
+
+const research = (id, o) => ({ id, sourceType: "research", ...o });
+
+export const RESEARCH = [
+  research("nist-ai-rmf", {
+    kind: "standard", year: 2023, cite: "NIST AI RMF 1.0 (2023)",
+    ref: "National Institute of Standards and Technology. (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0) (NIST AI 100-1). U.S. Department of Commerce.",
+    url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    finding: "A federal framework for managing AI risk, organized as four functions: govern, map, measure, and manage. Each function lists outcomes an organization can check itself against.",
+    note: "Voluntary. It is a reference standard, not a legal requirement.",
+  }),
+  research("nist-xai", {
+    kind: "standard", year: 2021, cite: "Phillips et al. (2021)",
+    ref: "Phillips, P. J., Hahn, C. A., Fontana, P. C., Yates, A. N., Greene, K., Broniatowski, D. A., & Przybocki, M. A. (2021). Four principles of explainable artificial intelligence (NISTIR 8312). National Institute of Standards and Technology.",
+    url: "https://doi.org/10.6028/NIST.IR.8312",
+    finding: "Proposes four principles for explainable AI: explanation, meaningful, explanation accuracy, and knowledge limits. The meaningful principle says an explanation has to be understandable to the person receiving it.",
+    note: "A proposal from NIST researchers, not a requirement.",
+  }),
+  research("eu-ai-act", {
+    kind: "law", year: 2024, cite: "EU AI Act (2024)",
+    ref: "Regulation (EU) 2024/1689 of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). Articles 12, 14, 26, and 86.",
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26",
+    finding: "For high-risk AI systems: automatic event logs (Article 12), people able to disregard or override the output and aware of automation bias (Article 14), employers informing workers and their representatives before workplace use and keeping logs at least six months (Article 26), and a right to a clear and meaningful explanation of a decision (Article 86).",
+    note: "European Union law for high-risk systems. Cited here as a reference standard. It does not by itself bind an employer outside the EU, and its application dates for high-risk systems have shifted.",
+  }),
+  research("nyc-ll144", {
+    kind: "law", year: 2021, cite: "NYC Local Law 144 (2021)",
+    ref: "New York City Local Law 144 of 2021, Automated Employment Decision Tools, and Rules of the City of New York, Title 6, Chapter 5, Subchapter T. NYC Department of Consumer and Worker Protection.",
+    url: "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
+    finding: "An employer may not use an automated tool for hiring or promotion unless an independent auditor completed a bias audit within one year before its use, and a summary of the results is public.",
+    note: "Applies to hiring and promotion tools used in New York City. Cited as an example of what a regulator asks for.",
+  }),
+  research("uniform-guidelines", {
+    kind: "law", year: 1978, cite: "Uniform Guidelines, 29 CFR 1607.4 (1978)",
+    ref: "Uniform Guidelines on Employee Selection Procedures, 29 C.F.R. § 1607.4 (1978). Equal Employment Opportunity Commission.",
+    url: "https://www.law.cornell.edu/cfr/text/29/1607.4",
+    finding: "The user of a selection procedure should keep records that show its impact by race, sex, and ethnic group. A selection rate for one group below four-fifths of the highest group's rate is generally treated as evidence of adverse impact.",
+    note: "The four-fifths rule is a rule of thumb, not a safe harbor. Smaller differences can still count.",
+  }),
+  research("eeoc-records", {
+    kind: "law", year: 1972, cite: "29 CFR 1602.14",
+    ref: "Preservation of records made or kept, 29 C.F.R. § 1602.14 (1972, as amended). Equal Employment Opportunity Commission.",
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1602/subpart-C/section-1602.14",
+    finding: "Personnel and employment records, including records of hiring, promotion, and termination, must be kept for one year, and until final disposition once a charge is filed.",
+    note: "A minimum for covered employers. It does not name AI systems.",
+  }),
+  research("mobley-order", {
+    kind: "case", year: 2025, cite: "Mobley v. Workday, Inc. (N.D. Cal.)",
+    ref: "Mobley v. Workday, Inc., No. 23-cv-00770-RFL (N.D. Cal.). Order on motion to dismiss (July 2024) and order granting preliminary collective certification (May 16, 2025).",
+    url: "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_23-cv-00770/pdf/USCOURTS-cand-3_23-cv-00770-1.pdf",
+    finding: "The court let claims proceed on the theory that a screening vendor acted as an agent of the employers that used it, then granted preliminary certification of a collective on the age claim.",
+    note: "The case is ongoing. These are rulings on pleadings and certification, not findings of discrimination.",
+  }),
+  research("edmondson-1999", {
+    kind: "study", year: 1999, cite: "Edmondson (1999)",
+    ref: "Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44(2), 350-383.",
+    url: "https://doi.org/10.2307/2666999",
+    finding: "In 51 work teams at a manufacturing company, team psychological safety was associated with learning behavior.",
+    note: "One company. An association, not proof of cause.",
+  }),
+  research("detert-burris-2007", {
+    kind: "study", year: 2007, cite: "Detert and Burris (2007)",
+    ref: "Detert, J. R., & Burris, E. R. (2007). Leadership behavior and employee voice: Is the door really open? Academy of Management Journal, 50(4), 869-884.",
+    url: "https://doi.org/10.5465/amj.2007.26279183",
+    finding: "In a two-phase study, managerial openness was the leader behavior most consistently related to employees speaking up with ideas for improvement.",
+    note: "A restaurant chain. Voice was about improvement ideas in general, not about AI.",
+  }),
+  research("morrison-milliken-2000", {
+    kind: "study", year: 2000, cite: "Morrison and Milliken (2000)",
+    ref: "Morrison, E. W., & Milliken, F. J. (2000). Organizational silence: A barrier to change and development in a pluralistic world. Academy of Management Review, 25(4), 706-725.",
+    url: "https://doi.org/10.2307/259200",
+    finding: "Argues that when people come to believe speaking up is unwise, silence becomes an organization-wide pattern that blocks the feedback change depends on.",
+    note: "A theory paper. It proposes the pattern and does not test it.",
+  }),
+  research("nembhard-edmondson-2006", {
+    kind: "study", year: 2006, cite: "Nembhard and Edmondson (2006)",
+    ref: "Nembhard, I. M., & Edmondson, A. C. (2006). Making it safe: The effects of leader inclusiveness and professional status on psychological safety and improvement efforts in health care teams. Journal of Organizational Behavior, 27(7), 941-966.",
+    url: "https://doi.org/10.1002/job.413",
+    finding: "In 23 neonatal intensive care units, leaders who invited and appreciated others' contributions had teams with higher psychological safety, and that narrowed the gap between higher and lower status staff.",
+    note: "Health care teams. Survey data.",
+  }),
+  research("parasuraman-manzey-2010", {
+    kind: "study", year: 2010, cite: "Parasuraman and Manzey (2010)",
+    ref: "Parasuraman, R., & Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. Human Factors, 52(3), 381-410.",
+    url: "https://doi.org/10.1177/0018720810376055",
+    finding: "A review of the research on automation bias. It appears in novices and experts alike and is not removed by training or instructions alone.",
+    note: "A review of earlier studies of automated decision aids.",
+  }),
+  research("heifetz-1994", {
+    kind: "study", year: 1994, cite: "Heifetz (1994)",
+    ref: "Heifetz, R. A. (1994). Leadership without easy answers. Belknap Press of Harvard University Press.",
+    url: "https://www.hks.harvard.edu/centers/cpl/publications/leadership-without-easy-answers",
+    finding: "Separates technical problems, which existing expertise can solve, from adaptive challenges, which require the people who have the problem to learn and change.",
+    note: "A book of theory and cases, not a controlled study.",
+  }),
+  research("maitlis-2005", {
+    kind: "study", year: 2005, cite: "Maitlis (2005)",
+    ref: "Maitlis, S. (2005). The social processes of organizational sensemaking. Academy of Management Journal, 48(1), 21-49.",
+    finding: "A longitudinal study that found organizational sensemaking takes four forms: guided, fragmented, restricted, and minimal. Each has its own pattern of interaction between leaders and stakeholders.",
+    note: "A longitudinal field study. It describes how sensemaking happens and does not test an intervention.",
+  }),
+  research("shore-2011", {
+    kind: "study", year: 2011, cite: "Shore et al. (2011)",
+    ref: "Shore, L. M., Randel, A. E., Chung, B. G., Dean, M. A., Holcombe Ehrhart, K., & Singh, G. (2011). Inclusion and diversity in work groups: A review and model for future research. Journal of Management, 37(4), 1262-1289.",
+    url: "https://doi.org/10.1177/0149206310385943",
+    finding: "Defines inclusion in a work group as meeting two needs at once: belonging, and being valued for what makes a person different.",
+    note: "A review and a proposed model.",
+  }),
+  research("nishii-2013", {
+    kind: "study", year: 2013, cite: "Nishii (2013)",
+    ref: "Nishii, L. H. (2013). The benefits of climate for inclusion for gender-diverse groups. Academy of Management Journal, 56(6), 1754-1774.",
+    url: "https://doi.org/10.5465/amj.2009.0823",
+    finding: "Introduces climate for inclusion, in which group status is unrelated to access to resources. In inclusive climates, gender diversity was associated with lower conflict.",
+    note: "Studied gender diversity only.",
+  }),
+  research("raji-2020", {
+    kind: "study", year: 2020, cite: "Raji et al. (2020)",
+    ref: "Raji, I. D., Smart, A., White, R. N., Mitchell, M., Gebru, T., Hutchinson, B., Smith-Loud, J., Theron, D., & Barnes, P. (2020). Closing the AI accountability gap: Defining an end-to-end framework for internal algorithmic auditing. Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency (FAT* '20). Association for Computing Machinery.",
+    url: "https://doi.org/10.1145/3351095.3372873",
+    finding: "Proposes an internal audit that runs through the whole development cycle, with each stage producing documents that together form the audit report.",
+    note: "A proposed framework, not an evaluation of one.",
+  }),
+  research("obermeyer-2019", {
+    kind: "study", year: 2019, cite: "Obermeyer et al. (2019)",
+    ref: "Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. Science, 366(6464), 447-453.",
+    url: "https://doi.org/10.1126/science.aax2342",
+    finding: "A widely used health algorithm predicted cost instead of illness, so at the same risk score Black patients were considerably sicker than White patients. Correcting it would raise the share of Black patients flagged for extra help from 17.7 to 46.5 percent.",
+    note: "A health care algorithm. The lesson about checking outcomes by group carries over. The numbers do not.",
+  }),
+];
+
+/* ------------------------------------------------------------------ */
+/* AI READINESS SCANNER: the fifteen practices and what each rests on.  */
+/* `book` points at Appendix A items and the book's own tools.          */
+/* `research` points at RESEARCH, with the exact section in `at`.       */
+/* The questions were written for the tool. They are not quoted from    */
+/* the book. Each one is traced here to what it was built from.         */
+/* ------------------------------------------------------------------ */
+
+const r = (id, at = null) => ({ id, at });
+
+export const SCANNER_SET = [
+  { category: "Governance and Decision-Making", items: [
+    { q: "Who is involved in decisions about which AI tools to deploy?", book: { items: [5, 11], tool: "governance-committee" }, research: [r("nist-ai-rmf", "GOVERN 2.1")] },
+    { q: "Are there employees from diverse backgrounds, functions, and levels on any AI governance committee?", book: { items: [5], tool: "governance-committee" }, research: [r("nist-ai-rmf", "GOVERN 3.1")] },
+    { q: "How are frontline workers informed or consulted about AI deployments that affect their roles?", book: { items: [3, 25] }, research: [r("nist-ai-rmf", "MAP 5.2"), r("eu-ai-act", "Article 26(7)")] },
+  ]},
+  { category: "Bias and Equity Monitoring", items: [
+    { q: "Do you test AI systems for differential outcomes across demographic groups before deployment?", book: { items: [35], tool: "equity-audit" }, research: [r("uniform-guidelines", "§ 1607.4(D)"), r("nyc-ll144"), r("nist-ai-rmf", "MEASURE 2.11"), r("obermeyer-2019")] },
+    { q: "Who is responsible for monitoring AI outputs for equity issues after launch?", book: { items: [35, 40], tool: "equity-gap-monitor" }, research: [r("nist-ai-rmf", "MANAGE 4.1 and GOVERN 2.1")] },
+    { q: "Have you documented which employee populations are most affected by each AI system?", book: { items: [31], tool: "equity-audit" }, research: [r("nist-ai-rmf", "MAP 5.1"), r("raji-2020")] },
+  ]},
+  { category: "Psychological Safety and Voice", items: [
+    { q: "Can employees raise concerns about AI tools without fear of retaliation?", book: { items: [50, 52], tool: "voice-channels" }, research: [r("edmondson-1999"), r("detert-burris-2007")] },
+    { q: "Have any AI concerns been raised and addressed in the past 12 months?", book: { items: [29, 51] }, research: [r("morrison-milliken-2000"), r("detert-burris-2007")] },
+    { q: "Is there a formal channel to report problematic AI behavior?", book: { items: [42], tool: "voice-channels" }, research: [r("nist-ai-rmf", "MEASURE 3.3")] },
+  ]},
+  { category: "Sensemaking and Transparency", items: [
+    { q: "Can employees understand why an AI system made a specific decision about them?", book: { tool: "equity-audit" }, research: [r("eu-ai-act", "Article 86"), r("nist-ai-rmf", "MEASURE 2.9")] },
+    { q: "Are AI recommendations explained in plain language to affected employees?", book: {}, research: [r("nist-xai", "the meaningful principle"), r("eu-ai-act", "Article 86")] },
+    { q: "Do managers know how to interpret and override AI recommendations?", book: { items: [23, 52], tool: "override-cover" }, research: [r("eu-ai-act", "Article 14(4)"), r("parasuraman-manzey-2010"), r("nist-ai-rmf", "MAP 3.5")] },
+  ]},
+  { category: "Accountability and Audit", items: [
+    { q: "Is there a complete audit trail of AI-assisted hiring, promotion, or performance decisions?", book: { items: [37] }, research: [r("eeoc-records"), r("eu-ai-act", "Articles 12 and 26(6)"), r("raji-2020")] },
+    { q: "Has any AI vendor provided independent bias testing documentation?", book: { script: "varies-by-group" }, research: [r("nyc-ll144"), r("nist-ai-rmf", "GOVERN 6.1")] },
+    { q: "Who is legally accountable if an AI system produces discriminatory outcomes?", book: { items: [40], case: "mobley-workday" }, research: [r("mobley-order"), r("uniform-guidelines", "§ 1607.4(A)")] },
+  ]},
+];
+
+/* ------------------------------------------------------------------ */
+/* 360 FEEDBACK: where the twenty behaviors come from.                  */
+/* Keys match the tool: iac, ps, ecf, psy, five behaviors each, in      */
+/* order. `items` are the Appendix A items a behavior restates for one  */
+/* leader. Appendix A describes the organization and the team, so the   */
+/* 360 wording is an adaptation and is no more validated than the       */
+/* instrument it draws on.                                              */
+/* ------------------------------------------------------------------ */
+
+export const F360_BASIS = {
+  iac: {
+    research: [r("shore-2011")], evidence: ["inclusive-leadership"],
+    items: [
+      { items: [1] },
+      { items: [], research: [r("heifetz-1994")] },
+      { items: [3] },
+      { items: [5], research: [r("nist-ai-rmf", "GOVERN 3.1")] },
+      { items: [7, 9] },
+    ],
+  },
+  ps: {
+    research: [r("maitlis-2005")], evidence: ["dissent"],
+    items: [
+      { items: [19] },
+      { items: [20] },
+      { items: [21] },
+      { items: [22] },
+      { items: [23], research: [r("parasuraman-manzey-2010")] },
+    ],
+  },
+  ecf: {
+    research: [r("nishii-2013")], evidence: ["structures"],
+    items: [
+      { items: [31] },
+      { items: [32] },
+      { items: [33] },
+      { items: [34] },
+      { items: [35], research: [r("obermeyer-2019")] },
+    ],
+  },
+  psy: {
+    research: [r("edmondson-1999")], evidence: ["psych-safety"],
+    items: [
+      { items: [46] },
+      { items: [44] },
+      { items: [], research: [r("nembhard-edmondson-2006"), r("detert-burris-2007")] },
+      { items: [43] },
+      { items: [50] },
+    ],
+  },
+};
+
+export const BASIS_NOTE =
+  "Research listed here supports a practice or a behavior. It does not test AILT. AILT's own constructs have not yet been independently measured.";
+
 export const HONESTY_LINES = [
   { text: "The five organizations in Chapter 6 are illustrative composites, not real companies. Their outcomes are described, not measured.", ...book(6) },
   { text: "Case studies cannot establish that AILT principles caused the outcomes.", ...book(6) },
@@ -1131,6 +1366,7 @@ export function cite(entry) {
   if (!entry) return "";
   if (entry.sourceType === "applied") return "AILT in Practice";
   if (entry.sourceType === "site") return "Site";
+  if (entry.sourceType === "research") return entry.ref || entry.cite || "";
   const ch = CHAPTERS.find((c) => c.n === entry.chapter);
   if (!ch) return "";
   return typeof ch.n === "number" ? `Chapter ${ch.n}, ${ch.title}` : ch.title;
