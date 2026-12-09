@@ -1025,9 +1025,13 @@ export default function AILTSite() {
           </div>
           <button className="ailt-burger" aria-label="Open menu" onClick={() => setMenu(m => !m)} style={{ display: "none", background: "none", border: `1px solid ${G}55`, color: L, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 600 }}>{menu ? "Close" : "Menu"}</button>
           <div className={"ailt-nav-links" + (menu ? " open" : "")} style={{ display: "flex", gap: 4, alignItems: "center" }}>
-            {["theory","evidence","book","tools","practice","course","about","contact"].map(n => (
-              <button key={n} onClick={() => { setMenu(false); go(n); }} style={{ background: "none", border: "none", color: T, fontSize: 12, fontWeight: 600, padding: "8px 10px", cursor: "pointer", textTransform: "capitalize" }}>{n}</button>
-            ))}
+            {["theory","evidence","book","tools","practice","course","about","contact"].flatMap(n => {
+              const item = <button key={n} onClick={() => { setMenu(false); go(n); }} style={{ background: "none", border: "none", color: T, fontSize: 12, fontWeight: 600, padding: "8px 10px", cursor: "pointer", textTransform: "capitalize" }}>{n}</button>;
+              // FrameLab is a companion tool on its own site, so it sits right after Tools and opens in a new tab.
+              return n === "tools"
+                ? [item, <a key="framelab" href={FRAMELAB_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)} style={{ color: T, fontSize: 12, fontWeight: 600, padding: "8px 10px", textDecoration: "none", whiteSpace: "nowrap" }}>FrameLab</a>]
+                : [item];
+            })}
             <button onClick={() => { setMenu(false); setPage("program"); }} style={{ background:`linear-gradient(135deg,${G},#a88a28)`, color: D, padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 700, border: "none", cursor: "pointer", marginLeft: 4 }}>Open the course</button>
             <a href="https://a.co/d/056JGgCx" target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: G, border: `1px solid ${G}40`, padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 700, textDecoration: "none" }}>Buy Book</a>
           </div>
@@ -1303,9 +1307,9 @@ export default function AILTSite() {
         input::placeholder,textarea::placeholder{color:#3a4252}
         ::selection{background:${G}30;color:${L}}
         select option{background:#0c1018}
-        @media (max-width: 860px) {
+        /* The top bar holds nine links and two buttons. Below 980px they no longer fit on one row, so the bar switches to the Menu button there. */
+        @media (max-width: 980px) {
           .ailt-burger { display: inline-flex !important; align-items: center; }
-          .ailt-nav { padding: 0 16px !important; }
           .ailt-nav.menu-open { background: #07090d !important; }
           .ailt-nav-links { display: none !important; }
           .ailt-nav-links.open {
@@ -1315,10 +1319,14 @@ export default function AILTSite() {
             position: absolute;
             top: 64px; left: 0; right: 0;
             background: #07090d;
-            padding: 8px 16px 16px;
+            padding: 8px 32px 16px;
             border-bottom: 1px solid #c8a43433;
           }
           .ailt-nav-links.open button, .ailt-nav-links.open a { text-align: left; padding: 12px 8px !important; font-size: 15px !important; margin: 0 !important; }
+        }
+        @media (max-width: 860px) {
+          .ailt-nav { padding: 0 16px !important; }
+          .ailt-nav-links.open { padding: 8px 16px 16px; }
           .ailt-page section, .ailt-page footer { padding-left: 20px !important; padding-right: 20px !important; }
           .g2, .g3, .g4 { grid-template-columns: 1fr !important; }
           .about-grid { grid-template-columns: 1fr !important; }
